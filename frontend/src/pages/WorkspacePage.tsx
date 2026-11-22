@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { BookOpen, Columns3, Home, MessageSquareText, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { AnswerPanel } from "../components/AnswerPanel";
@@ -8,8 +8,7 @@ import { PaperCard } from "../components/PaperCard";
 import { PaperDrawer } from "../components/PaperDrawer";
 import { ResizableWorkspace } from "../components/ResizableWorkspace";
 import { SearchForm } from "../components/SearchForm";
-import { DEMO_ANSWER, DEMO_CITATIONS, DEMO_COMPARE, DEMO_PAPERS, filterPapers, paperById } from "../data/demo";
-import { wait } from "../lib/format";
+import { queryBackend, type WorkspaceResult } from "../lib/api";
 import type { Citation, Paper, SearchFilters } from "../types";
 
 interface WorkspacePageProps {
@@ -28,24 +27,49 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("answer");
   const [loading, setLoading] = useState(true);
+  const [submittedFilters, setSubmittedFilters] = useState(filters);
+  const [result, setResult] = useState<WorkspaceResult | null>(null);
+  const [requestError, setRequestError] = useState("");
   const [selected, setSelected] = useState<Paper | null>(null);
   const [citationId, setCitationId] = useState<string | undefined>();
   const [navigationOpen, setNavigationOpen] = useState(true);
   const [sourcesOpen, setSourcesOpen] = useState(false);
-  const papers = useMemo(() => filterPapers(filters), [filters]);
+  const papers = result?.papers ?? [];
+  const citations = result?.citations ?? [];
 
   useEffect(() => {
     if (!filters.query.trim()) navigate("/");
   }, [filters.query, navigate]);
 
   useEffect(() => {
+    if (!submittedFilters.query.trim()) {
+      setLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
     let cancelled = false;
     setLoading(true);
-    void wait(650).then(() => {
-      if (!cancelled) setLoading(false);
-    });
-    return () => { cancelled = true; };
-  }, [filters]);
+    setRequestError("");
+    void queryBackend(submittedFilters, controller.signal)
+      .then((response) => {
+        if (cancelled) return;
+        setResult(response);
+        setSelected(null);
+        setSourcesOpen(false);
+      })
+      .catch((error: unknown) => {
+        if (cancelled || (error instanceof DOMException && error.name === "AbortError")) return;
+        setRequestError(error instanceof Error ? error.message : "Не удалось выполнить поиск.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [submittedFilters]);
 
   function openPaper(paper: Paper) {
     setSelected(paper);
@@ -54,12 +78,12 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
   }
 
   function openPaperById(paperId: string) {
-    const paper = paperById(paperId);
+    const paper = papers.find((item) => item.id === paperId);
     if (paper) openPaper(paper);
   }
 
   function openCitation(citation: Citation) {
-    const paper = paperById(citation.paperId);
+    const paper = papers.find((item) => item.id === citation.paperId);
     if (!paper) return;
     setSelected(paper);
     setCitationId(citation.id);
@@ -69,7 +93,13 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
   return (
     <div className="workspace-shell">
       <header className="shrink-0 border-b border-line bg-card px-4 py-3 md:px-6">
-        <SearchForm filters={filters} onChange={onChange} onSubmit={() => undefined} compact loading={loading} />
+        <SearchForm
+          filters={filters}
+          onChange={onChange}
+          onSubmit={() => setSubmittedFilters({ ...filters })}
+          compact
+          loading={loading}
+        />
       </header>
 
       <div className="workspace-body">
@@ -102,7 +132,7 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
               </button>
             ))}
           </nav>
-          {navigationOpen && <p className="navigation-note text-xs leading-relaxed text-muted">Демонстрационная версия<br />Исследования из arXiv</p>}
+          {navigationOpen && <p className="navigation-note text-xs leading-relaxed text-muted">Поиск по корпусу<br />Исследования из arXiv</p>}
         </aside>
 
         <ResizableWorkspace
@@ -110,7 +140,7 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
           sourceTitle={selected?.title}
           onToggleSources={() => setSourcesOpen(!sourcesOpen)}
           sourceContent={selected ? (
-            <PaperDrawer paper={selected} citations={DEMO_CITATIONS} activeCitationId={citationId} onClose={() => setSourcesOpen(false)} />
+            <PaperDrawer paper={selected} citations={citations} activeCitationId={citationId} onClose={() => setSourcesOpen(false)} />
           ) : (
             <div className="p-5 text-sm leading-relaxed text-muted"><BookOpen className="mb-4 h-6 w-6 text-forest-2" /><p>Выберите статью, ссылку в AI-ответе или ячейку сравнения, чтобы изучить источник и цитаты.</p></div>
           )}
@@ -130,19 +160,32 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
                 <div className="h-40 animate-pulse rounded-2xl bg-line/40" />
                 <div className="h-24 animate-pulse rounded-xl bg-line/30" />
               </div>
+            ) : requestError ? (
+              <p className="rounded-xl border border-warn/30 bg-warn-bg/50 px-4 py-3 text-sm text-warn" role="alert">
+                Не удалось получить ответ от backend: {requestError}
+              </p>
+            ) : !result ? (
+              <p className="text-sm text-muted">Введите вопрос и запустите поиск.</p>
             ) : tab === "answer" ? (
-              <AnswerPanel answer={{ ...DEMO_ANSWER, question: filters.query }} citations={DEMO_CITATIONS} papers={DEMO_PAPERS} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+              <div className="space-y-5">
+                {result.unverifiedFlags.length > 0 && (
+                  <p className="rounded-lg bg-warn-bg/50 px-3 py-2 text-sm text-warn" role="status">
+                    {result.unverifiedFlags.join(" ")}
+                  </p>
+                )}
+                <AnswerPanel answer={result.answer} citations={citations} papers={papers} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+              </div>
             ) : tab === "papers" ? (
               <section className="mx-auto max-w-[1000px]">
                 <h1 className="text-2xl font-semibold">Статьи</h1>
-                <p className="mt-2 text-sm text-muted">{papers.length} статей · ранжирование демо</p>
+                <p className="mt-2 text-sm text-muted">Найдено статей: {papers.length}</p>
                 <div className="mt-5 space-y-3">
                   {papers.map((paper) => <PaperCard key={paper.id} paper={paper} selected={selected?.id === paper.id} onOpen={openPaper} />)}
-                  {papers.length === 0 && <p className="rounded-xl border border-dashed border-line bg-card px-4 py-8 text-sm text-muted">В демо-данных нет статей под эти фильтры. Расширьте период или категории.</p>}
+                  {papers.length === 0 && <p className="rounded-xl border border-dashed border-line bg-card px-4 py-8 text-sm text-muted">По заданным условиям статьи не найдены. Проверьте вопрос, период и категории.</p>}
                 </div>
               </section>
             ) : (
-              <ComparisonTable rows={DEMO_COMPARE} papers={DEMO_PAPERS} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+              <ComparisonTable rows={result.compareRows} papers={papers} citations={citations} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
             )}
           </div>
         </main>

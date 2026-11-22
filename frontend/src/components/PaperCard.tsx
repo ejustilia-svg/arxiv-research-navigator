@@ -21,9 +21,11 @@ export function PaperCard({ paper, selected, onOpen }: PaperCardProps) {
     >
       <div className="flex items-start justify-between gap-3">
         <p className="min-w-0 text-[15px] font-semibold leading-6 text-ink">{paper.title}</p>
-        <span className="shrink-0 rounded-full bg-forest/8 px-2 py-0.5 text-xs font-medium text-muted">
-          {Math.round(paper.relevance * 100)}%
-        </span>
+        {paper.relevance > 0 && (
+          <span className="shrink-0 rounded-full bg-forest/8 px-2 py-0.5 text-xs font-medium text-muted">
+            {Math.round(paper.relevance * 100)}%
+          </span>
+        )}
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted">
         {formatAuthors(paper.authors)} · {formatDate(paper.published)}

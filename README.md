@@ -4,56 +4,191 @@
 («какие подходы к X появились за год?») и строит таблицу сравнения (метод, датасет, метрики),
 где каждая ячейка подкреплена цитатой из статьи, а непроверенные значения помечены.
 
-Финальный проект курса «Введение в LLM». Отчёт чекпоинта 1 — [docs/checkpoint1_report.md](docs/checkpoint1_report.md).
+Финальный проект курса «Введение в LLM». Отчёты по этапам: [чекпоинт 1](docs/checkpoint1_report.md), [чекпоинт 2](docs/checkpoint2_report.md).
 
-## Структура
+> **Статус на 22.11.2026:** backend и frontend имеют рабочий API-контракт (`POST /query`) и CORS-настройки. 8 backend unit-тестов проходят. `data/processed/chunks.jsonl` найден (38 988 536 байт, 44 079 строк). Node.js v26.13.1 и npm 11.20.0 установлены. 6 frontend-тестов проходят, production-сборка успешна. Реальный test-запрос к `POST /query` вернул HTTP 200 за 60.240 с.
 
+## Что проверено
+
+- Backend и frontend подключены через `POST /query` и работают локально.
+- `GET /health` возвращает `{"status":"ok"}`.
+- Backend unit-тесты: 8 из 8 проходят.
+- Frontend unit-тесты: 6 из 6 проходят.
+- Production-сборка frontend: успешна.
+- Test-запрос к backend: HTTP `200`, 7 найденных статей, ответ за 60.240 секунды.
+- Node.js: v26.13.1, npm: 11.20.0.
+
+Подробнее о проверках: [docs/checkpoint2_report.md](docs/checkpoint2_report.md).
+
+## Структура проекта
+
+```text
+arxiv-research-navigator/
+├── backend/app/                  # FastAPI и LangGraph-пайплайн
+│   ├── main.py                   # endpoints /health и /query
+│   ├── schemas.py                # входные и выходные Pydantic-модели
+│   ├── graph/                    # workflow и узлы обработки запроса
+│   ├── services/                 # corpus, BM25 и источники данных
+│   └── utils/llm.py              # подключение к NeuralDeep/LLM
+├── frontend/                     # React + TypeScript + Vite
+│   ├── src/pages/                # главная и рабочая страницы
+│   ├── src/components/           # интерфейс ответов, карточек и таблицы
+│   └── src/lib/api.ts            # вызов backend API
+├── src/navigator/collect/        # сбор arXiv и Semantic Scholar данных
+├── scripts/collect.py            # CLI загрузки corpus и фрагментов
+├── data/
+│   ├── processed/papers.parquet  # метаданные корпуса
+│   ├── processed/chunks.jsonl    # фрагменты полных текстов для поиска
+│   └── STATS.md                  # статистика корпуса
+├── docs/                         # отчёты, архитектура и дизайн
+├── config/corpus.yaml            # настройки корпуса и поисковые запросы
+├── .env.example                  # шаблон переменных окружения
+└── requirements.txt              # Python-зависимости
 ```
-config/corpus.yaml            # тема, период, категории и запросы dev-корпуса
-src/navigator/collect/        # клиенты источников данных
-  arxiv_api.py                #   arXiv API (метаданные) + OAI-PMH (лицензии)
-  semantic_scholar.py         #   Semantic Scholar batch API (цитаты, TLDR, venue)
-  fulltext.py                 #   arXiv HTML/PDF -> чанки с якорями для цитат
-  eval_sets.py                #   QASPER, ArxivDIGESTables
-  http.py                     #   паузы под rate limit, ретраи
-scripts/collect.py            # CLI сбора данных
-frontend/                     # интерфейс (React + Vite), пока на демо-данных
-data/                         # см. data/STATS.md
-docs/                         # отчёты по чекпоинтам, дизайн интерфейса, скриншоты
+
+## Быстрый запуск
+
+Нужны Python 3.13, Node.js и npm. Все команды ниже выполняются в корне репозитория на Windows PowerShell.
+
+### 1. Установить Python-зависимости
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Данные
+### 2. Настроить переменные окружения
 
-В репозитории лежат только небольшие файлы: список статей корпуса (`data/processed/papers.parquet`), журнал загрузки полных текстов (`data/processed/fulltext_log.jsonl`) и статистика. Журнал фиксирует, у каких статей скачан полный текст: `fulltext` скачивает все статьи из журнала, поэтому корпус у всех участников одинаковый. Полные тексты статей и эталонные датасеты в репозиторий не входят (объём и лицензии arXiv), их каждый скачивает себе сам.
+Скопируйте шаблон:
 
-| Что | Размер | Как получить | Время |
-|---|---|---|---|
-| Полные тексты статей и фрагменты (`data/raw/`, `data/processed/chunks.jsonl`) | около 85 МБ | `python scripts/collect.py fulltext` | около 20 минут (arXiv разрешает один запрос в 3 секунды) |
-| QASPER и ArxivDIGESTables (`data/eval/`) | около 60 МБ | `python scripts/collect.py evalsets` | 1–2 минуты |
-
-```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/collect.py fulltext
-.venv/bin/python scripts/collect.py evalsets
+```powershell
+Copy-Item .env.example .env
 ```
 
-Список статей уже собран, поэтому этапы `meta` и `s2` запускать не нужно. Они заново ищут статьи в arXiv и перезаписывают `papers.parquet`, и корпус может измениться: за это время в arXiv появляются новые статьи. Команда `all` запускает все этапы подряд, включая эти два.
+Заполните `.env`:
 
-Этапы можно прерывать и запускать снова: `fulltext` докачивает только те статьи, файлов которых ещё нет на диске. После правок парсера фрагменты можно пересобрать из скачанных файлов без сети: `python scripts/collect.py chunks`.
+```dotenv
+NEURALDEEP_BASE_URL=<URL API>
+NEURALDEEP_API_KEY=<API-ключ>
+NEURALDEEP_MODEL=<название модели>
+ARXIV_DATA_DIR=
+RAG_TOP_K=8
+RAG_MAX_PAPERS=20
+PRODUCTION_STUB_COUNT=10
+```
 
-Ключ Semantic Scholar (необязательно, снимает ограничение частоты запросов) задаётся в переменной окружения `S2_API_KEY`. В репозиторий его класть нельзя.
+Для запуска BM25-поиска достаточно уже подготовленных файлов:
 
-## Интерфейс
+- `data/processed/papers.parquet` — метаданные статей;
+- `data/processed/chunks.jsonl` — фрагменты текста для поиска.
 
-Сейчас интерфейс работает на демонстрационных данных, бэкенд и RAG к нему пока не подключены. Метаданные статей настоящие (из `data/processed/papers.parquet`), цитаты дословно взяты из их текстов, а формулировки ответа и ячеек таблицы написаны вручную для макета.
+LLM-переменные нужны для перевода запроса и генерации ответа с таблицей. Без них backend всё равно запускается и доступен для health-check и тестовых сценариев.
 
-```bash
+Не добавляйте `.env` и API-ключи в Git.
+
+### 3. Запустить backend
+
+Откройте первое окно терминала из корня проекта:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+uvicorn backend.app.main:app --reload
+```
+
+Backend доступен по адресу:
+
+- API: http://127.0.0.1:8000
+- Swagger: http://127.0.0.1:8000/docs
+- Health-check: http://127.0.0.1:8000/health
+
+Проверка:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+Ожидаемый ответ:
+
+```json
+{"status":"ok"}
+```
+
+### 4. Запустить frontend
+
+Откройте второе окно терминала:
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Откроется на http://localhost:5173 (если порт занят, Vite выберет другой и напишет об этом в терминале). Нужен Node.js 18 или новее. На главной можно ввести вопрос или выбрать подсказку, после этого откроется рабочее пространство. Проверка сборки: `npm run build`, тесты панели источников: `npm run test:panel`. Описание дизайна: [docs/design_system.md](docs/design_system.md).
+Обычно интерфейс открывается по адресу http://localhost:5173. Адрес покажет сама команда Vite, если порт занят.
+
+По умолчанию frontend обращается к backend по адресу `http://127.0.0.1:8000`. Другой адрес можно задать переменной `VITE_API_BASE_URL` в frontend или `.env.local`:
+
+```dotenv
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+### 5. Проверить API вручную
+
+```powershell
+$body = @{
+  question = "Какие методы RAG используют?"
+  mode = "test"
+  period = @{
+    from = "2025-11-01"
+    to = "2026-10-31"
+  }
+  categories = @("cs.CL", "cs.AI")
+} | ConvertTo-Json -Depth 4
+
+Invoke-RestMethod http://127.0.0.1:8000/query `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body $body
+```
+
+## Данные corpus
+
+Файл `data/processed/chunks.jsonl` уже подготовлен в проекте: 38 988 536 байт, 44 079 строк. Повторно скачивать corpus для обычного test-запуска не нужно.
+
+Чтобы обновить полный corpus заново:
+
+```powershell
+python scripts/collect.py fulltext
+```
+
+Это необязательно для быстрого запуска, а основной корпус уже собран. Для эталонных датасетов QASPER и ArxivDIGESTables можно выполнить:
+
+```powershell
+python scripts/collect.py evalsets
+```
+
+Этапы `meta` и `s2` не нужны для обычного запуска: они заново собирают и могут изменить корпус.
+
+## Тестирование
+
+Backend:
+
+```powershell
+Push-Location backend
+python -m unittest discover -s tests -v
+Pop-Location
+```
+
+Frontend:
+
+```powershell
+cd frontend
+npm run test:panel
+npm run build
+```
+
+Описание API и архитектуры: [docs/backend.md](docs/backend.md). Описание интерфейса: [docs/design_system.md](docs/design_system.md).
 
 Скриншоты сделаны в Chrome при разрешении 1440×1000. Логотип сделан с помощью ChatGPT, вектор в `frontend/public/brand/` перерисован по этому изображению.
 

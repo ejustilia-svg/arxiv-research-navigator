@@ -1,0 +1,319 @@
+import unittest
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+from langchain_core.runnables import RunnableLambda
+
+from app.graph.builder import build_graph
+from app.graph.nodes import extract
+from app.graph.nodes.verify_citations import normalize, run as verify_citations
+from app.main import app
+from app.services.search import BM25Search
+from app.services.sources.production import ProductionSource
+from app.services.sources.test import TestSource
+
+
+class BM25SearchTests(unittest.TestCase):
+    def setUp(self):
+        self.papers = [
+            {
+                "arxiv_id": "2501.00001",
+                "title": "Unrelated title",
+                "abstract": "An unrelated abstract.",
+                "published": "2025-03-10",
+                "categories": ["cs.CL"],
+            },
+            {
+                "arxiv_id": "2501.00002",
+                "title": "Another paper",
+                "abstract": "Different topic.",
+                "published": "2024-03-10",
+                "categories": ["cs.AI"],
+            },
+        ]
+        self.chunks = [
+            {
+                "arxiv_id": "2501.00001",
+                "chunk_id": "2501.00001#S2.p1",
+                "url": "https://arxiv.org/html/2501.00001#S2.p1",
+                "text": "A rare benchmark improves retrieval quality.",
+            },
+            {
+                "arxiv_id": "2501.00002",
+                "chunk_id": "2501.00002#S2.p1",
+                "url": "https://arxiv.org/html/2501.00002#S2.p1",
+                "text": "A rare benchmark improves retrieval quality.",
+            },
+        ]
+
+    def test_search_matches_body_and_applies_paper_filters(self):
+        search = BM25Search(self.papers, self.chunks)
+
+        papers, chunks = search.search(
+            "rare benchmark",
+            period={"from": "2025-01-01", "to": "2025-12-31"},
+            categories=["cs.CL"],
+        )
+
+        self.assertEqual([paper["arxiv_id"] for paper in papers], ["2501.00001"])
+        self.assertEqual([chunk["arxiv_id"] for chunk in chunks], ["2501.00001"])
+        self.assertIn("#S2.p1", chunks[0]["url"])
+
+    def test_graph_returns_grounded_sources_without_llm_credentials(self):
+        search = BM25Search(self.papers, self.chunks)
+        initial_state = {
+            "user_query": "rare benchmark",
+            "mode": "test",
+            "period": {"from": "2025-01-01", "to": "2025-12-31"},
+            "categories": ["cs.CL"],
+            "search_query_en": "",
+            "retrieved_papers": [],
+            "retrieved_chunks": [],
+            "sources_searched": 0,
+            "answer": "",
+            "review": "",
+            "claims": [],
+            "table": [],
+            "citations": [],
+            "unverified_flags": [],
+        }
+
+        test_source = TestSource(
+            papers_path=None,
+            chunks_path=None,
+            search_index=search,
+        )
+        with (
+            patch("app.graph.nodes.retrieve.get_source", return_value=test_source),
+            patch("app.graph.nodes.collect.get_source", return_value=test_source),
+            patch("app.graph.nodes.query_parse.llm_is_configured", return_value=False),
+            patch("app.graph.nodes.answer.llm_is_configured", return_value=False),
+            patch("app.graph.nodes.extract.llm_is_configured", return_value=False),
+        ):
+            result = build_graph().invoke(initial_state)
+
+        self.assertIn("настроить NEURALDEEP_API_KEY", result["answer"])
+        self.assertEqual(result["citations"][0]["url"], self.chunks[0]["url"])
+        self.assertEqual(result["table"], [])
+        self.assertTrue(result["unverified_flags"])
+        self.assertEqual(result["sources_searched"], 1)
+
+    def test_production_source_returns_stub_papers_and_chunks(self):
+        source = ProductionSource(stub_count=10)
+        papers = source.search("RAG", None, ["cs.CL"], max_papers=20, top_k=10)
+        chunks = source.get_chunks(
+            [paper["arxiv_id"] for paper in papers],
+            "RAG",
+            None,
+            ["cs.CL"],
+            max_papers=20,
+            top_k=10,
+        )
+
+        self.assertEqual(len(papers), 10)
+        self.assertEqual(len(chunks), 10)
+        self.assertEqual(papers[0]["source"], "stub")
+        self.assertIn("arxiv_id", papers[0])
+        self.assertIn("abstract", papers[0])
+        self.assertIn("url", papers[0])
+        self.assertEqual(chunks[0]["arxiv_id"], papers[0]["arxiv_id"])
+        self.assertIn("text", chunks[0])
+        self.assertIn("url", chunks[0])
+
+    def test_graph_production_mode_uses_stub_source_through_collect(self):
+        state = {
+            "user_query": "RAG",
+            "mode": "production",
+            "period": None,
+            "categories": None,
+            "search_query_en": "RAG",
+            "retrieved_papers": [],
+            "retrieved_chunks": [],
+            "sources_searched": 0,
+            "answer": "",
+            "review": "",
+            "claims": [],
+            "table": [],
+            "citations": [],
+            "unverified_flags": [],
+        }
+
+        with (
+            patch("app.graph.nodes.query_parse.llm_is_configured", return_value=False),
+            patch("app.graph.nodes.answer.llm_is_configured", return_value=False),
+            patch("app.graph.nodes.extract.llm_is_configured", return_value=False),
+        ):
+            result = build_graph().invoke(state)
+
+        self.assertEqual(result["mode"], "production")
+        self.assertEqual(result["sources_searched"], 10)
+        self.assertEqual(len(result["retrieved_papers"]), 10)
+        self.assertEqual(len(result["retrieved_chunks"]), 10)
+        self.assertTrue(
+            all(paper["source"] == "stub" for paper in result["retrieved_papers"])
+        )
+
+    def test_query_api_returns_mode_and_sources_searched(self):
+        result = {
+            "answer": "Stub-mode answer",
+            "review": "",
+            "table": [],
+            "citations": [],
+            "unverified_flags": [],
+            "sources_searched": 10,
+        }
+
+        with patch("app.main.graph.invoke", return_value=result):
+            response = TestClient(app).post(
+                "/query",
+                json={"question": "RAG", "mode": "production"},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["mode"], "production")
+        self.assertEqual(response.json()["sources_searched"], 10)
+
+    def test_cors_preflight_allows_frontend_development_origins(self):
+        client = TestClient(app)
+        for origin in (
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+        ):
+            response = client.options(
+                "/query",
+                headers={
+                    "Origin": origin,
+                    "Access-Control-Request-Method": "POST",
+                },
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers["access-control-allow-origin"], origin)
+
+    def test_verifier_normalizes_quotes_spacing_and_dashes(self):
+        state = {
+            "retrieved_chunks": [
+                {
+                    "text": "The RAG\u2011based method uses the \u201cQASPER\u201d dataset with F1 score."
+                }
+            ],
+            "citations": [{"index": 1, "url": "https://example.test/paper#p1"}],
+            "claims": [
+                {
+                    "claim_text": "Метод использует QASPER.",
+                    "evidence_quote": 'The RAG-based method uses the "QASPER" dataset with F1 score.',
+                    "citation_indices": [1],
+                },
+                {
+                    "claim_text": "Несуществующее утверждение.",
+                    "evidence_quote": "an absent sentence",
+                    "citation_indices": [1],
+                },
+            ],
+            "table": [
+                {
+                    "arxiv_id": "2501.00001",
+                    "method": "RAG-based method",
+                    "datasets": ["QASPER"],
+                    "metrics": ["accuracy"],
+                    "citation_indices": [1],
+                }
+            ],
+            "unverified_flags": [],
+        }
+
+        result = verify_citations(state)
+
+        self.assertEqual(
+            normalize("RAG\u2011based \n \u201cQASPER\u201d"),
+            'rag-based "qasper"',
+        )
+        self.assertTrue(result["claims"][0]["verified"])
+        self.assertFalse(result["claims"][1]["verified"])
+        self.assertTrue(result["table"][0]["field_verification"]["method"])
+        self.assertFalse(result["table"][0]["field_verification"]["metrics"])
+        self.assertFalse(result["table"][0]["verified"])
+        self.assertTrue(result["citations"][0]["verified"])
+        self.assertEqual(
+            result["citations"][0]["verified_fields"], ["datasets", "method"]
+        )
+        self.assertTrue(result["unverified_flags"])
+
+    def test_extract_uses_structured_table_row(self):
+        class FakeChatModel:
+            def with_structured_output(self, schema):
+                return RunnableLambda(
+                    lambda _: schema(
+                        task="Retrieval QA",
+                        method="BM25",
+                        datasets=["QASPER"],
+                        metrics=["F1"],
+                        result="Improved F1",
+                        citation_indices=[1],
+                    )
+                )
+
+        state = {
+            "user_query": "Compare retrieval methods",
+            "retrieved_papers": [{"arxiv_id": "2501.00001", "title": "Test paper"}],
+            "retrieved_chunks": [
+                {
+                    "arxiv_id": "2501.00001",
+                    "text": "We evaluate BM25 on QASPER using F1.",
+                    "url": "https://example.test/paper#p1",
+                }
+            ],
+            "citations": [{"index": 1}],
+            "unverified_flags": [],
+        }
+
+        with (
+            patch("app.graph.nodes.extract.llm_is_configured", return_value=True),
+            patch(
+                "app.graph.nodes.extract.get_chat_model", return_value=FakeChatModel()
+            ),
+        ):
+            result = extract.run(state)
+
+        self.assertEqual(len(result["table"]), 1)
+        self.assertEqual(result["table"][0]["method"], "BM25")
+        self.assertEqual(result["table"][0]["datasets"], ["QASPER"])
+        self.assertEqual(result["table"][0]["citation_indices"], [1])
+        self.assertEqual(result["table"][0]["task"], "Retrieval QA")
+        self.assertEqual(result["table"][0]["result"], "Improved F1")
+
+    def test_answer_limits_chunks_and_context(self):
+        from app.graph.nodes import answer
+
+        class CapturingChatModel:
+            def with_structured_output(self, schema):
+                return RunnableLambda(
+                    lambda payload: schema(answer="Ответ", review="", claims=[])
+                )
+
+        state = {
+            "user_query": "RAG",
+            "retrieved_chunks": [
+                {
+                    "arxiv_id": str(index),
+                    "text": "x" * 3000,
+                    "url": "https://example.test",
+                }
+                for index in range(20)
+            ],
+        }
+        with (
+            patch("app.graph.nodes.answer.llm_is_configured", return_value=True),
+            patch(
+                "app.graph.nodes.answer.get_chat_model",
+                return_value=CapturingChatModel(),
+            ),
+        ):
+            result = answer.run(state)
+
+        self.assertEqual(len(result["citations"]), 8)
+        self.assertEqual(result["answer"], "Ответ")
+
+
+if __name__ == "__main__":
+    unittest.main()

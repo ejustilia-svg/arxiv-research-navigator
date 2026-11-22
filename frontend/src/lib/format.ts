@@ -1,4 +1,5 @@
 export function formatDate(iso: string): string {
+  if (!iso || Number.isNaN(new Date(iso).getTime())) return "Дата не указана";
   return new Intl.DateTimeFormat("ru-RU", {
     day: "numeric",
     month: "short",

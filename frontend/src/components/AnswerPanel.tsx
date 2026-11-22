@@ -24,7 +24,7 @@ export function AnswerPanel({
     <div className="mx-auto max-w-[1000px] space-y-7">
       <section className="rounded-2xl border border-line bg-card p-5 shadow-sm sm:p-7 xl:p-9">
         <p className="text-xs font-medium tracking-wide text-muted uppercase">
-          Ответ по корпусу · демо
+          Ответ по корпусу
         </p>
         <h2 className="mt-3 text-2xl font-semibold leading-snug text-ink xl:text-[28px]">
           {answer.question}

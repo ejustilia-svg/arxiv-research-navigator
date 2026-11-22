@@ -97,7 +97,7 @@ export function PaperDrawer({ paper, onClose, citations = [], activeCitationId }
                 </li>
               ))}
             </ol>
-            {!citations.some((citation) => citation.paperId === paper.id) && <p className="mt-2 text-sm text-muted">В демо-корпусе нет цитат из этой статьи.</p>}
+            {!citations.some((citation) => citation.paperId === paper.id) && <p className="mt-2 text-sm text-muted">Для этой статьи нет цитат в полученном поиске.</p>}
           </section>
 
           <div className="flex flex-wrap gap-2">

@@ -2,11 +2,11 @@ import { useState } from "react";
 import { ExternalLink, ShieldAlert } from "lucide-react";
 import type { Citation, CompareCell, CompareRow, Paper } from "../types";
 import { COMPARE_COLUMNS } from "../types";
-import { citationById } from "../data/demo";
 
 interface ComparisonTableProps {
   rows: CompareRow[];
   papers: Paper[];
+  citations?: Citation[];
   onOpenPaper: (paperId: string) => void;
   onOpenCitation?: (citation: Citation) => void;
 }
@@ -14,6 +14,7 @@ interface ComparisonTableProps {
 export function ComparisonTable({
   rows,
   papers,
+  citations = [],
   onOpenPaper,
   onOpenCitation,
 }: ComparisonTableProps) {
@@ -25,9 +26,10 @@ export function ComparisonTable({
   } | null>(null);
 
   const papersById = Object.fromEntries(papers.map((item) => [item.id, item]));
+  const citationsById = Object.fromEntries(citations.map((item) => [item.id, item]));
 
   function openCell(paperId: string, cell: CompareCell) {
-    const citation = cell.citationId ? citationById(cell.citationId) : undefined;
+    const citation = cell.citationId ? citationsById[cell.citationId] : undefined;
     if (citation) onOpenCitation?.(citation);
     setActive({
       paperId,
@@ -42,7 +44,7 @@ export function ComparisonTable({
       <div className="flex flex-col gap-3">
         <div>
           <p className="text-xs font-medium tracking-wide text-muted uppercase">
-            Таблица сравнения · демо
+            Таблица сравнения
           </p>
           <h2 className="mt-2 text-2xl font-semibold leading-snug text-ink xl:text-[28px]">
             Метод, данные и метрики
@@ -123,7 +125,7 @@ export function ComparisonTable({
           <p className="mt-2 font-medium text-ink">{active.value}</p>
           {active.unverified && (
             <p className="mt-2 text-sm text-warn">
-              В демо-корпусе для этого поля нет подтверждающего фрагмента —
+              Для этого поля в найденных фрагментах нет подтверждения —
               так пайплайн будет помечать сомнительные извлечения.
             </p>
           )}

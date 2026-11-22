@@ -23,6 +23,7 @@ export interface Citation {
   section: string;
   url: string;
   quote: string;
+  verified?: boolean;
 }
 
 export interface SearchFilters {
