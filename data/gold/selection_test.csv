@@ -1,0 +1,16 @@
+arxiv_id,title,html_url,license,annotator
+2512.22673,Beyond Itinerary Planning-A Real-World Benchmark for Multi-Turn and Tool-Using Travel Tasks,https://arxiv.org/html/2512.22673,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2603.04814,Beyond the Context Window: A Cost-Performance Analysis of Fact-Based Memory vs. Long-Context LLMs for Persistent Agents,https://arxiv.org/html/2603.04814,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2605.25030,MimirRAG: A Multi-Agent RAG Framework for Financial Data Retrieval with Metadata Integration,https://arxiv.org/html/2605.25030,http://creativecommons.org/licenses/by-nc-nd/4.0/,Участник 3
+2605.27951,Beyond Similarity: Task-Aligned Retrieval for Language Models,https://arxiv.org/html/2605.27951,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2607.28126,ConMem: Contribution-Aware Memory for Long-Horizon Manufacturing Inspection Logs,https://arxiv.org/html/2607.28126,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 2
+2512.16676,DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI,https://arxiv.org/html/2512.16676,http://creativecommons.org/licenses/by/4.0/,Участник 3
+2602.02579,ProphetKV: User-Query-Driven Selective Recomputation for Efficient KV Cache Reuse in Retrieval-Augmented Generation,https://arxiv.org/html/2602.02579,http://creativecommons.org/licenses/by-nc-sa/4.0/,Участник 1
+2607.02599,"AgentLTL: A Trace-Verification Framework for Measuring, Enforcing, and Training Procedural Compliance in Tool-Using LLM Agents",https://arxiv.org/html/2607.02599,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 2
+2607.13038,A Safety-First Gateway Architecture for Trusted Public Health Resource Navigation,https://arxiv.org/html/2607.13038,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2606.15656,Overcoming the Impedance Mismatch: A Theoretical Roadmap for Fusing Foundation Models and Knowledge Graphs,https://arxiv.org/html/2606.15656,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2604.17778,TeleEmbedBench: A Multi-Corpus Embedding Benchmark for RAG in Telecommunications,https://arxiv.org/html/2604.17778,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 2
+2606.24200,MMed-Bench-IR: A Heterogeneous Benchmark for Multilingual Medical Information Retrieval,https://arxiv.org/html/2606.24200,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2606.09724,"Beyond Probabilistic Similarity: Structural, Temporal, and Causal Limitations of Retrieval-Augmented Generation in the Legal Domain",https://arxiv.org/html/2606.09724,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2610.03482,Single-Pass Uncertainty Heads for Claim-Level Hallucination Detection in Persian Medical Language Models,https://arxiv.org/html/2610.03482,http://creativecommons.org/licenses/by-nc-nd/4.0/,Участник 2
+2610.37826,DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers,https://arxiv.org/html/2610.37826,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3

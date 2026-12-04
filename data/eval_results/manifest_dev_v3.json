@@ -1,0 +1,23 @@
+{
+ "label": "dev v3",
+ "created": "2026-12-04 10:10",
+ "note": "30 статей использовались для отладки правил разметки; это dev-набор, а не независимый тест",
+ "model": {
+  "name": "qwen3.6-35b-a3b-noreason",
+  "temperature": 0
+ },
+ "files": {
+  "data/gold/gold.jsonl": "2bf6beafb09563fe41f146f1fe7d29a45c8e538a265b59d1fca01e6d95375e05",
+  "docs/annotation_guide.md": "1d1ca0558e5aaaadc55433a10af7a24d7f1db81f2a427fe808cfa8db1947f18c",
+  "scripts/eval_extraction.py": "de15d4814a71348c6f07c091ce68fe1c60cba883088d0b8ddd609f2262a198bc",
+  "data/processed/chunks.jsonl": "f3a3140a1d10fd2926e86cd48c12c56bfe412c2f777fafefd95c09dbd8cc760e",
+  "requirements.txt": "29c4057f12c7cf8bbfbebbac8712ef2b00f6bbd372fe4fb88edc6e28011ee089",
+  "backend/app/graph/nodes/extract.py": "b718e7ce559dcf7f5eafa221d8de889b828d26b745edb56dd6ea9996a52ac398",
+  "backend/app/graph/nodes/verify_citations.py": "a19dbaaee0db519b4b2fdc2da653f3859c299c84dbe5de04d2d2e2fd8d8e1fa0",
+  "backend/app/schemas.py": "3ece380cfd4a68905f71f1a8b2cf66e81ea06755e77d830f6cf18e857c30bc95",
+  "backend/app/utils/llm.py": "ae0acd8b5de63d7582c23c8394a880144eb8d57d1d2eb6f4ee6ff02086e5d4d9",
+  "data/eval_results/extraction_product.json": "3abd5813fb7fa5d5f4f54ff4d3986baf3204531fa76c44d20635315683052b94",
+  "data/eval_results/extraction_wide.json": "36d5f1a384efd2481a21d702dd70291d75c36ac7663e327b1e7b98fb27a6eb7f",
+  "data/eval_results/stats_dev_v3.json": "d5aee81460ff86e9a6010e6bc7ed66df197b449c7517217869cae34b8fa1c035"
+ }
+}

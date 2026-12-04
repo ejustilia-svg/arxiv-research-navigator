@@ -4,36 +4,36 @@
  "n": 30,
  "summary": {
   "datasets_strict": {
-   "P": 0.767,
-   "R": 0.947,
-   "F1": 0.847,
-   "TP": 125,
-   "FP": 38,
-   "FN": 7
+   "P": 0.838,
+   "R": 0.963,
+   "F1": 0.896,
+   "TP": 129,
+   "FP": 25,
+   "FN": 5
   },
   "datasets_lenient": {
-   "P": 0.794,
-   "R": 0.962,
-   "F1": 0.87,
-   "TP": 127,
-   "FP": 33,
+   "P": 0.838,
+   "R": 0.963,
+   "F1": 0.896,
+   "TP": 129,
+   "FP": 25,
    "FN": 5
   },
   "metrics_strict": {
-   "P": 0.541,
-   "R": 0.735,
-   "F1": 0.623,
-   "TP": 86,
-   "FP": 73,
-   "FN": 31
+   "P": 0.686,
+   "R": 0.84,
+   "F1": 0.755,
+   "TP": 105,
+   "FP": 48,
+   "FN": 20
   },
   "metrics_lenient": {
-   "P": 0.662,
-   "R": 0.872,
-   "F1": 0.753,
-   "TP": 102,
-   "FP": 52,
-   "FN": 15
+   "P": 0.686,
+   "R": 0.84,
+   "F1": 0.755,
+   "TP": 105,
+   "FP": 48,
+   "FN": 20
   },
   "verified_fields": {
    "datasets": "25/30",
@@ -41,7 +41,8 @@
   },
   "errors": 0,
   "failed_papers": [],
-  "gold_checked": 0
+  "gold_checked": 0,
+  "rescored_on_gold_sha256": "2bf6beafb09563fe41f146f1fe7d29a45c8e538a265b59d1fca01e6d95375e05"
  },
  "papers": [
   {
@@ -88,7 +89,10 @@
    "metrics_FP": [],
    "metrics_FN": [
     "Factuality",
-    "Completeness"
+    "Completeness",
+    "Precision",
+    "Recall",
+    "F1"
    ]
   },
   {
@@ -133,8 +137,13 @@
     "Observation Recall",
     "Weighted Accuracy (Weighted Score)"
    ],
-   "metrics_FP": [],
-   "metrics_FN": []
+   "metrics_FP": [
+    "Event-based Metrics (Precision, Recall, F1)"
+   ],
+   "metrics_FN": [
+    "Precision",
+    "Recall"
+   ]
   },
   {
    "arxiv_id": "2608.25531",
@@ -499,7 +508,6 @@
     "LongBench-v1 scores"
    ],
    "metrics_FP": [
-    "retrieval accuracy",
     "needle-in-a-haystack",
     "variable-tracking",
     "LongBench-v1 scores"
@@ -545,12 +553,9 @@
     "ROUGE-2"
    ],
    "metrics_FP": [
-    "token-level F1",
     "average number of input tokens per query"
    ],
-   "metrics_FN": [
-    "F1"
-   ]
+   "metrics_FN": []
   },
   {
    "arxiv_id": "2606.31519",
@@ -582,10 +587,7 @@
     "NarrativeQA",
     "HotpotQA"
    ],
-   "datasets_FP": [
-    "NarrativeQA",
-    "HotpotQA"
-   ],
+   "datasets_FP": [],
    "datasets_FN": [],
    "metrics_pred": [
     "Generation Score",
@@ -707,10 +709,10 @@
     "grounding gIoU"
    ],
    "metrics_FP": [
-    "F1 score"
+    "grounding gIoU"
    ],
    "metrics_FN": [
-    "F1",
+    "gIoU",
     "mIoU",
     "Recall@k"
    ]
@@ -1078,9 +1080,7 @@
     "Enron email corpus",
     "SEC EDGAR 10-K filings"
    ],
-   "datasets_FP": [
-    "synthetic multi-tenant enterprise corpus"
-   ],
+   "datasets_FP": [],
    "datasets_FN": [],
    "metrics_pred": [
     "Leakage@k (RPR)",
@@ -1097,7 +1097,8 @@
     "Ctx (mean context size)"
    ],
    "metrics_FN": [
-    "Severity-weighted leakage"
+    "Severity-weighted leakage",
+    "ΔLeakage"
    ]
   },
   {
@@ -1130,7 +1131,9 @@
    "datasets_FP": [
     "drug"
    ],
-   "datasets_FN": [],
+   "datasets_FN": [
+    "Drug dataset"
+   ],
    "metrics_pred": [
     "IOU"
    ],
@@ -1176,8 +1179,7 @@
     "Realization index (G)"
    ],
    "metrics_FP": [
-    "Multi-Layered Information Lineage Topology (MILT)",
-    "Real-world grounding pass (grading provisions as Present, Partial, or Absent)"
+    "Multi-Layered Information Lineage Topology (MILT)"
    ],
    "metrics_FN": []
   },
@@ -1314,13 +1316,9 @@
     "Macro-F1",
     "F1 score"
    ],
-   "metrics_FP": [
-    "Precision@1",
-    "Macro-F1",
-    "F1 score"
-   ],
+   "metrics_FP": [],
    "metrics_FN": [
-    "F1"
+    "MRR@10"
    ]
   },
   {
@@ -1354,8 +1352,7 @@
    ],
    "datasets_FP": [
     "synthetic state-tracking tasks",
-    "simply transitive task (cyclic group $C_6$)",
-    "symmetry task (symmetry group $S_5$)"
+    "synthetic LEGO tasks"
    ],
    "datasets_FN": [],
    "metrics_pred": [
@@ -1404,15 +1401,8 @@
     "GOVT",
     "CLOUD"
    ],
-   "datasets_FP": [
-    "CLAPNQ",
-    "FIQA",
-    "GOVT",
-    "CLOUD"
-   ],
-   "datasets_FN": [
-    "MTRAG"
-   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
    "metrics_pred": [
     "C-Prec@k",
     "C-nDCG@k",
@@ -1476,13 +1466,14 @@
     "Instruction-level Sketch and Extrusion F1 score"
    ],
    "metrics_FP": [
-    "modeling success ratio",
-    "tool-calling accuracy"
+    "tool-calling accuracy",
+    "1-IoU",
+    "Instruction-level Sketch and Extrusion F1 score"
    ],
    "metrics_FN": [
-    "Success Rate",
     "Novelty",
-    "Sketch F1"
+    "Sketch F1",
+    "Extrusion F1"
    ]
   }
  ]

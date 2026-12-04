@@ -4,36 +4,36 @@
  "n": 30,
  "summary": {
   "datasets_strict": {
-   "P": 0.798,
-   "R": 0.629,
-   "F1": 0.703,
-   "TP": 83,
-   "FP": 21,
-   "FN": 49
+   "P": 0.887,
+   "R": 0.642,
+   "F1": 0.745,
+   "TP": 86,
+   "FP": 11,
+   "FN": 48
   },
   "datasets_lenient": {
-   "P": 0.87,
-   "R": 0.659,
-   "F1": 0.75,
-   "TP": 87,
-   "FP": 13,
-   "FN": 45
+   "P": 0.887,
+   "R": 0.642,
+   "F1": 0.745,
+   "TP": 86,
+   "FP": 11,
+   "FN": 48
   },
   "metrics_strict": {
-   "P": 0.553,
-   "R": 0.538,
-   "F1": 0.545,
-   "TP": 63,
-   "FP": 51,
-   "FN": 54
+   "P": 0.769,
+   "R": 0.664,
+   "F1": 0.712,
+   "TP": 83,
+   "FP": 25,
+   "FN": 42
   },
   "metrics_lenient": {
-   "P": 0.709,
-   "R": 0.667,
-   "F1": 0.687,
-   "TP": 78,
-   "FP": 32,
-   "FN": 39
+   "P": 0.785,
+   "R": 0.672,
+   "F1": 0.724,
+   "TP": 84,
+   "FP": 23,
+   "FN": 41
   },
   "verified_fields": {
    "datasets": "22/27",
@@ -41,7 +41,8 @@
   },
   "errors": 0,
   "failed_papers": [],
-  "gold_checked": 0
+  "gold_checked": 0,
+  "rescored_on_gold_sha256": "2bf6beafb09563fe41f146f1fe7d29a45c8e538a265b59d1fca01e6d95375e05"
  },
  "papers": [
   {
@@ -75,11 +76,9 @@
     "recall",
     "F1"
    ],
-   "metrics_FP": [
-    "recall",
-    "F1"
-   ],
+   "metrics_FP": [],
    "metrics_FN": [
+    "Precision@k",
     "Miss@k",
     "Coverage@k",
     "Factuality",
@@ -122,7 +121,8 @@
     "ROUGE-1",
     "ROUGE-2",
     "ROUGE-L",
-    "Observation Recall"
+    "Observation Recall",
+    "Precision"
    ]
   },
   {
@@ -221,6 +221,7 @@
    ],
    "datasets_FP": [],
    "datasets_FN": [
+    "MME",
     "MMStar",
     "MMBench",
     "SEED-Bench",
@@ -231,8 +232,7 @@
     "OCRBench",
     "ChartQA",
     "DocVQA",
-    "V*Bench",
-    "Video-MME"
+    "V*Bench"
    ],
    "metrics_pred": [
     "decoding speedup",
@@ -298,9 +298,15 @@
     "static Chroma-backed corpora and live web-backed retrieval settings",
     "encyclopedic web search, finance filings, patents, and multi-hop question answering"
    ],
-   "datasets_FP": [],
+   "datasets_FP": [
+    "eight retrieval benchmarks spanning web, finance, patents, and multi-hop QA",
+    "static Chroma-backed corpora and live web-backed retrieval settings",
+    "encyclopedic web search, finance filings, patents, and multi-hop question answering"
+   ],
    "datasets_FN": [
     "BrowseComp+",
+    "Web",
+    "Patents",
     "SEC",
     "LongSealQA",
     "Seal0QA",
@@ -338,9 +344,7 @@
     "LongBench",
     "needle-in-a-haystack"
    ],
-   "datasets_FP": [
-    "needle-in-a-haystack"
-   ],
+   "datasets_FP": [],
    "datasets_FN": [
     "LAMBADA",
     "HellaSwag",
@@ -366,9 +370,7 @@
     "needle-in-a-haystack retrieval accuracy"
    ],
    "metrics_FP": [
-    "retrieval accuracy",
-    "in-domain RULER performance",
-    "needle-in-a-haystack retrieval accuracy"
+    "in-domain RULER performance"
    ],
    "metrics_FN": []
   },
@@ -398,11 +400,8 @@
     "ROUGE-L",
     "SBERT similarity"
    ],
-   "metrics_FP": [
-    "token-level F1"
-   ],
+   "metrics_FP": [],
    "metrics_FN": [
-    "F1",
     "ROUGE-2"
    ]
   },
@@ -437,15 +436,12 @@
     "Time-Between-Tokens (TBT)"
    ],
    "metrics_FP": [
-    "average score",
     "end-to-end latency acceleration",
     "attention computation speedup",
     "Time-To-First-Token (TTFT)",
     "Time-Between-Tokens (TBT)"
    ],
-   "metrics_FN": [
-    "Generation Score"
-   ]
+   "metrics_FN": []
   },
   {
    "arxiv_id": "2608.29528",
@@ -486,7 +482,6 @@
    ],
    "metrics_FP": [
     "memory efficiency",
-    "task-specific accuracies",
     "mean number of selected specialties",
     "fraction of patient memory read"
    ],
@@ -796,9 +791,7 @@
     "Enron email corpus",
     "SEC EDGAR 10-K filings"
    ],
-   "datasets_FP": [
-    "synthetic multi-tenant enterprise corpus"
-   ],
+   "datasets_FP": [],
    "datasets_FN": [],
    "metrics_pred": [
     "Leakage@k",
@@ -812,7 +805,8 @@
     "Entity Contamination Rate",
     "Information Leakage Score",
     "Factual Contamination Rate",
-    "Generation Refusal Rate"
+    "Generation Refusal Rate",
+    "ΔLeakage"
    ]
   },
   {
@@ -835,7 +829,9 @@
    "datasets_FP": [
     "drug"
    ],
-   "datasets_FN": [],
+   "datasets_FN": [
+    "Drug dataset"
+   ],
    "metrics_pred": [
     "Intersection-over-Union (IOU)"
    ],
@@ -866,12 +862,8 @@
     "Coalition Influence Score (CIS)",
     "real-world grounding pass"
    ],
-   "metrics_FP": [
-    "real-world grounding pass"
-   ],
-   "metrics_FN": [
-    "Grounding score"
-   ]
+   "metrics_FP": [],
+   "metrics_FN": []
   },
   {
    "arxiv_id": "2606.10921",
@@ -965,13 +957,11 @@
     "Macro-F1",
     "F1 score"
    ],
-   "metrics_FP": [
-    "Macro-F1",
-    "F1 score"
-   ],
+   "metrics_FP": [],
    "metrics_FN": [
     "NDCG@10",
-    "F1"
+    "P@1",
+    "MRR@10"
    ]
   },
   {
@@ -995,18 +985,24 @@
    ],
    "datasets_FP": [
     "synthetic state-tracking tasks",
+    "synthetic LEGO tasks",
     "tasks with simply transitive actions (cyclic group of order $C_{6}$)",
     "tasks with symmetry actions (symmetry group on five elements $S_{5}$)"
    ],
-   "datasets_FN": [],
+   "datasets_FN": [
+    "LEGO"
+   ],
    "metrics_pred": [
     "final-answer accuracy after autoregressively generating all intermediate answer steps without teacher forcing",
     "probability that the model predicts the value of all answer steps correctly"
    ],
    "metrics_FP": [
+    "final-answer accuracy after autoregressively generating all intermediate answer steps without teacher forcing",
     "probability that the model predicts the value of all answer steps correctly"
    ],
-   "metrics_FN": []
+   "metrics_FN": [
+    "Accuracy"
+   ]
   },
   {
    "arxiv_id": "2608.11238",
@@ -1035,15 +1031,8 @@
     "GOVT",
     "CLOUD"
    ],
-   "datasets_FP": [
-    "CLAPNQ",
-    "FIQA",
-    "GOVT",
-    "CLOUD"
-   ],
-   "datasets_FN": [
-    "MTRAG"
-   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
    "metrics_pred": [
     "C-Prec@k",
     "C-nDCG@k",

@@ -21,6 +21,7 @@ GOLD_DIR = ROOT / "data/gold"
 FIELDS = ("method", "datasets", "metrics")
 QUESTION_TYPES = {"extractive", "numeric", "unanswerable"}
 STATUSES = {"draft", "checked"}
+DRAFT_SOURCES = {"llm", "human"}  # кто подготовил первую версию записи
 _DASHES = str.maketrans({ch: "-" for ch in "‐‑‒–—―−"})
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
 
@@ -66,6 +67,8 @@ def check_record(rec: dict, texts: dict) -> list[str]:
         errors.append(f"status должен быть одним из {sorted(STATUSES)}")
     if rec.get("status") == "checked" and not rec.get("checked_by"):
         errors.append("status=checked, но checked_by пуст")
+    if rec.get("draft_source") not in DRAFT_SOURCES:
+        errors.append(f"draft_source должен быть одним из {sorted(DRAFT_SOURCES)}")
     fields = rec.get("fields", {})
     for name in FIELDS:
         field = fields.get(name)
@@ -106,8 +109,9 @@ def main() -> None:
     for e in errors:
         print("ОШИБКА", e)
     checked = sum(r.get("status") == "checked" for r in records)
+    from_llm = sum(r.get("draft_source") == "llm" for r in records)
     questions = sum(len(r.get("questions", [])) for r in records)
-    print(f"Статей: {len(records)} (проверено человеком: {checked}), вопросов: {questions}, ошибок: {len(errors)}")
+    print(f"Статей: {len(records)} (черновик от LLM: {from_llm}, проверено человеком: {checked}), вопросов: {questions}, ошибок: {len(errors)}")
     sys.exit(1 if errors else 0)
 
 

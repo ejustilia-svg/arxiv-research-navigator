@@ -1,0 +1,11 @@
+{
+ "label": "dev v1",
+ "note": "30 статей использовались для отладки правил разметки; это dev-набор, а не независимый тест",
+ "files": {
+  "data/gold/gold.jsonl": "09913e65c51fc5c82cd332a97f013a0bcc4a1f02d3193fadd103635de99a77d1",
+  "docs/annotation_guide.md": "c9a9cbba563cc2423433538324539cfd2c783712d45a207542179f38d4f2b8b5",
+  "scripts/eval_extraction.py": "f4f3ca915d07613eda3a2bf47d8115ba2b6ea800dba2cbf6cfa9b6b50edfc8c1",
+  "data/eval_results/extraction_product.json": "a49ccd422429d86c1aaf9870ceab1ce0231e92d711e09bb06785cc4e33451c2f",
+  "data/eval_results/extraction_wide.json": "47697c76756df45b38e2afbd199c148edebc27b92e173cbc8f3d7c40ef299a8a"
+ }
+}
