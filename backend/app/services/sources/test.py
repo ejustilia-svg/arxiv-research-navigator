@@ -4,16 +4,40 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from fastembed import TextEmbedding
+
+from ...config import settings
 from ...services.corpus import load_chunks, load_papers
 from ...services.search import BM25Search
+from ...services.vector_index import load_faiss_index
 from .base import PaperSource
 
 
 @lru_cache(maxsize=4)
-def _load_search(papers_path: str, chunks_path: str) -> BM25Search:
+def _load_search(
+    papers_path: str,
+    chunks_path: str,
+    index_path: str,
+    manifest_path: str,
+    model_name: str,
+    threads: int,
+) -> BM25Search:
+    chunks = load_chunks(chunks_path)
+    faiss_index = load_faiss_index(
+        chunks,
+        Path(index_path),
+        Path(manifest_path),
+        model_name,
+    )
+    embed_model = TextEmbedding(model_name=model_name, threads=threads)
     return BM25Search(
         load_papers(papers_path),
-        load_chunks(chunks_path),
+        chunks,
+        faiss_index=faiss_index,
+        indexed_chunk_ids=[
+            str(chunk["chunk_id"]) for chunk in chunks if chunk.get("text")
+        ],
+        embed_model=embed_model,
     )
 
 
@@ -26,7 +50,12 @@ class TestSource(PaperSource):
         search_index: BM25Search | None = None,
     ):
         self.search_index = search_index or _load_search(
-            str(papers_path), str(chunks_path)
+            str(papers_path),
+            str(chunks_path),
+            str(settings.chunk_index_path),
+            str(settings.chunk_index_manifest_path),
+            settings.embedding_model,
+            settings.embedding_threads,
         )
 
     @staticmethod
@@ -64,6 +93,23 @@ class TestSource(PaperSource):
             max_papers=max_papers,
         )
         return [self._paper_record(paper) for paper in papers]
+
+    def search_with_chunks(
+        self,
+        query: str,
+        period: dict[str, str] | None,
+        categories: list[str] | None,
+        max_papers: int,
+        top_k: int,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        papers, chunks = self.search_index.search(
+            query,
+            period=period,
+            categories=categories,
+            top_k=top_k,
+            max_papers=max_papers,
+        )
+        return [self._paper_record(paper) for paper in papers], chunks
 
     def get_chunks(
         self,

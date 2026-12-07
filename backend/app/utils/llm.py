@@ -25,4 +25,5 @@ def get_chat_model() -> ChatOpenAI:
         api_key=settings.neuraldeep_api_key,
         model=settings.neuraldeep_model,
         temperature=0,
+        max_completion_tokens=settings.neuraldeep_max_completion_tokens,
     )

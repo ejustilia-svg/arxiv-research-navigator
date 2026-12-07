@@ -10,7 +10,7 @@ _PROMPT = ChatPromptTemplate.from_messages(
         (
             "system",
             "Translate the user's scientific search question into concise English keywords. "
-            "Return only the search query, without explanation. Do not invent filters.",
+            "Return only the translated search question, without explanation. Do not invent filters.",
         ),
         ("human", "{question}"),
     ]

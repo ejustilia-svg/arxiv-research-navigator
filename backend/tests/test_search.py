@@ -1,6 +1,10 @@
 import unittest
+import tempfile
 from unittest.mock import patch
+from pathlib import Path
 
+import faiss
+import numpy as np
 from fastapi.testclient import TestClient
 from langchain_core.runnables import RunnableLambda
 
@@ -9,6 +13,8 @@ from app.graph.nodes import extract
 from app.graph.nodes.verify_citations import normalize, run as verify_citations
 from app.main import app
 from app.services.search import BM25Search
+from app.services.qdrant_migration import iter_qdrant_point_batches
+from app.services.vector_index import build_faiss_index, load_faiss_index
 from app.services.sources.production import ProductionSource
 from app.services.sources.test import TestSource
 
@@ -46,6 +52,25 @@ class BM25SearchTests(unittest.TestCase):
             },
         ]
 
+    def test_qdrant_batches_preserve_faiss_ids_vectors_and_chunk_payload(self):
+        vectors = np.asarray([[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]], dtype=np.float32)
+        index = faiss.IndexFlatIP(2)
+        index.add(vectors)
+        chunks = [
+            {"chunk_id": f"chunk-{position}", "text": f"text {position}"}
+            for position in range(3)
+        ]
+
+        batches = list(iter_qdrant_point_batches(index, chunks, batch_size=2))
+
+        self.assertEqual(
+            [[point["id"] for point in batch] for batch in batches], [[0, 1], [2]]
+        )
+        self.assertEqual(
+            batches[1][0]["payload"], {"chunk_id": "chunk-2", "text": "text 2"}
+        )
+        np.testing.assert_allclose(batches[0][1]["vector"], vectors[1])
+
     def test_search_matches_body_and_applies_paper_filters(self):
         search = BM25Search(self.papers, self.chunks)
 
@@ -58,6 +83,90 @@ class BM25SearchTests(unittest.TestCase):
         self.assertEqual([paper["arxiv_id"] for paper in papers], ["2501.00001"])
         self.assertEqual([chunk["arxiv_id"] for chunk in chunks], ["2501.00001"])
         self.assertIn("#S2.p1", chunks[0]["url"])
+
+    def test_hybrid_search_includes_dense_match_without_shared_terms(self):
+        class FakeEmbedding:
+            def query_embed(self, query):
+                self.query = query
+                return [np.asarray([1.0, 0.0], dtype=np.float32)]
+
+        vectors = np.asarray([[0.0, 1.0], [1.0, 0.0]], dtype=np.float32)
+        faiss.normalize_L2(vectors)
+        dense_index = faiss.IndexFlatIP(2)
+        dense_index.add(vectors)
+        chunks = [
+            {
+                "arxiv_id": "2501.00001",
+                "chunk_id": "lexical",
+                "text": "rareword lexical evidence",
+            },
+            {
+                "arxiv_id": "2501.00002",
+                "chunk_id": "semantic",
+                "text": "semantic evidence without the query term",
+            },
+        ]
+        papers = [
+            {"arxiv_id": chunk["arxiv_id"], "published": "2025-01-01"}
+            for chunk in chunks
+        ]
+        embed_model = FakeEmbedding()
+        search = BM25Search(
+            papers,
+            chunks,
+            faiss_index=dense_index,
+            indexed_chunk_ids=["lexical", "semantic"],
+            embed_model=embed_model,
+            candidate_k=1,
+        )
+
+        _, results = search.search("rareword", top_k=2, max_papers=2)
+
+        self.assertEqual(
+            {chunk["chunk_id"] for chunk in results}, {"lexical", "semantic"}
+        )
+        self.assertEqual(embed_model.query, "rareword")
+
+    def test_faiss_manifest_rejects_reordered_chunks(self):
+        class FakeEmbedding:
+            def embed(self, texts, batch_size, parallel):
+                self.batch_size = batch_size
+                self.parallel = parallel
+                return [
+                    [1.0, 0.0] if text == "first text" else [0.0, 1.0] for text in texts
+                ]
+
+        chunks = [
+            {"arxiv_id": "2501.00001", "chunk_id": "first", "text": "first text"},
+            {"arxiv_id": "2501.00002", "chunk_id": "second", "text": "second text"},
+        ]
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            index_path = Path(temporary_directory) / "chunks.faiss"
+            manifest_path = Path(temporary_directory) / "chunks.faiss.json"
+            embed_model = FakeEmbedding()
+            count, dimension = build_faiss_index(
+                chunks,
+                embed_model,
+                index_path,
+                manifest_path,
+                "test-model",
+                batch_size=1,
+                parallel=None,
+            )
+
+            index = load_faiss_index(chunks, index_path, manifest_path, "test-model")
+            with self.assertRaisesRegex(ValueError, "chunk order"):
+                load_faiss_index(
+                    list(reversed(chunks)),
+                    index_path,
+                    manifest_path,
+                    "test-model",
+                )
+
+        self.assertEqual((count, dimension), (2, 2))
+        self.assertEqual(index.ntotal, 2)
+        self.assertEqual(embed_model.batch_size, 1)
+        self.assertIsNone(embed_model.parallel)
 
     def test_graph_returns_grounded_sources_without_llm_credentials(self):
         search = BM25Search(self.papers, self.chunks)
@@ -84,6 +193,7 @@ class BM25SearchTests(unittest.TestCase):
             search_index=search,
         )
         with (
+            patch.object(search, "search", wraps=search.search) as search_call,
             patch("app.graph.nodes.retrieve.get_source", return_value=test_source),
             patch("app.graph.nodes.collect.get_source", return_value=test_source),
             patch("app.graph.nodes.query_parse.llm_is_configured", return_value=False),
@@ -92,6 +202,7 @@ class BM25SearchTests(unittest.TestCase):
         ):
             result = build_graph().invoke(initial_state)
 
+        search_call.assert_called_once()
         self.assertIn("настроить NEURALDEEP_API_KEY", result["answer"])
         self.assertEqual(result["citations"][0]["url"], self.chunks[0]["url"])
         self.assertEqual(result["table"], [])
