@@ -6,7 +6,7 @@
 
 Финальный проект курса «Введение в LLM». Отчёты по этапам: [чекпоинт 1](docs/checkpoint1_report.md), [чекпоинт 2](docs/checkpoint2_report.md).
 
-> **Статус на 04.12.2026:** backend и frontend используют API-контракт `POST /query`. В test-режиме работает гибридный поиск BM25 + FAISS с Reciprocal Rank Fusion. 12 backend unit-тестов проходят. Индекс из 44 079 чанков перенесён в локальный Qdrant: 384 измерения, cosine, payload с `chunk_id` и текстом. Node.js v26.13.1 и npm 11.20.0 установлены; 6 frontend-тестов проходят, production-сборка успешна.
+> **Статус на 08.12.2026:** backend и frontend используют API-контракт `POST /query`. В test-режиме работает гибридный поиск BM25 + dense embeddings (FAISS) с Reciprocal Rank Fusion. На fair-протоколе с моделью `qwen3.6-35b-a3b-noreason` micro-F1 датасетов/метрик составил: BM25 — 0,745/0,680 и 0,896/0,700; Dense — 0,711/0,629 и 0,873/0,688; Hybrid — 0,783/0,694 и 0,879/0,760 для 5/15 фрагментов соответственно. Это единый dev-прогон без независимого тестового набора; цифры сохраняются в manifests. 12 backend unit-тестов проходят. Индекс из 44 079 чанков перенесён в локальный Qdrant: 384 измерения, cosine, payload с `chunk_id` и текстом. 6 frontend-тестов проходят, production-сборка успешна.
 
 ## Что проверено
 

@@ -1,0 +1,89 @@
+{
+ "mode": "product",
+ "k": 5,
+ "retrieval": "bm25",
+ "n": 1,
+ "summary": {
+  "datasets_strict": {
+   "P": 1.0,
+   "R": 0.714,
+   "F1": 0.833,
+   "TP": 5,
+   "FP": 0,
+   "FN": 2
+  },
+  "datasets_lenient": {
+   "P": 1.0,
+   "R": 0.714,
+   "F1": 0.833,
+   "TP": 5,
+   "FP": 0,
+   "FN": 2
+  },
+  "metrics_strict": {
+   "P": 1.0,
+   "R": 0.444,
+   "F1": 0.615,
+   "TP": 4,
+   "FP": 0,
+   "FN": 5
+  },
+  "metrics_lenient": {
+   "P": 1.0,
+   "R": 0.444,
+   "F1": 0.615,
+   "TP": 4,
+   "FP": 0,
+   "FN": 5
+  },
+  "verified_fields": {
+   "datasets": "1/1",
+   "metrics": "1/1"
+  },
+  "errors": 0,
+  "failed_papers": [],
+  "gold_checked": 0
+ },
+ "papers": [
+  {
+   "arxiv_id": "2511.06738",
+   "status": "draft",
+   "sec": 3.5,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S3.p6",
+    "S3.p7",
+    "S4.SS3.p1",
+    "S4.SS3.p1"
+   ],
+   "datasets_pred": [
+    "MedMCQA",
+    "MedXpertQA",
+    "MedQA",
+    "MMLU",
+    "MMLU-Pro"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "K-QA",
+    "MedBullets"
+   ],
+   "metrics_pred": [
+    "precision",
+    "recall",
+    "F1",
+    "accuracy"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Precision@k",
+    "Miss@k",
+    "Coverage@k",
+    "Factuality",
+    "Completeness"
+   ]
+  }
+ ]
+}

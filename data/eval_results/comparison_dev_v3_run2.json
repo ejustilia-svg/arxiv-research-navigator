@@ -1,0 +1,896 @@
+{
+  "gold_version": "dev v3",
+  "gold_sha256": "2bf6beafb09563fe41f146f1fe7d29a45c8e538a265b59d1fca01e6d95375e05",
+  "note": "Two runs on the same dev set. Differences describe observed repeatability, not model improvement or an independent test.",
+  "modes": {
+    "product": {
+      "successful_first": 30,
+      "successful_second": 30,
+      "paired_papers": 30,
+      "failed_second": [],
+      "fields": {
+        "datasets": {
+          "paired_strict": {
+            "first": {
+              "P": 0.887,
+              "R": 0.642,
+              "F1": 0.745,
+              "TP": 86,
+              "FP": 11,
+              "FN": 48
+            },
+            "run2": {
+              "P": 0.86,
+              "R": 0.642,
+              "F1": 0.735,
+              "TP": 86,
+              "FP": 14,
+              "FN": 48
+            }
+          },
+          "micro_F1_delta": -0.01,
+          "same_matched_gold_sets": 30,
+          "same_TP_FP_FN": 28,
+          "same_normalized_sets": 27,
+          "changed_normalized_sets": 3,
+          "changes": [
+            {
+              "arxiv_id": "2511.07378",
+              "title": "Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization",
+              "first": [
+                "synthetic state-tracking tasks",
+                "synthetic LEGO tasks",
+                "tasks with simply transitive actions (cyclic group of order $C_{6}$)",
+                "tasks with symmetry actions (symmetry group on five elements $S_{5}$)"
+              ],
+              "run2": [
+                "synthetic state-tracking tasks",
+                "LEGO tasks",
+                "tasks with simply transitive actions (cyclic group of order 6, $C_6$)",
+                "tasks with symmetry actions (symmetry group on five elements, $S_5$)"
+              ],
+              "added": [
+                "LEGO tasks",
+                "tasks with simply transitive actions (cyclic group of order 6, $C_6$)"
+              ],
+              "removed": [
+                "synthetic LEGO tasks",
+                "tasks with simply transitive actions (cyclic group of order $C_{6}$)"
+              ]
+            },
+            {
+              "arxiv_id": "2606.02373",
+              "title": "Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses",
+              "first": [
+                "eight retrieval benchmarks spanning web, finance, patents, and multi-hop QA",
+                "static Chroma-backed corpora and live web-backed retrieval settings",
+                "encyclopedic web search, finance filings, patents, and multi-hop question answering"
+              ],
+              "run2": [
+                "eight retrieval benchmarks spanning web, finance, patents, and multi-hop QA",
+                "static Chroma-backed corpora and live web-backed retrieval settings",
+                "encyclopedic web search, finance filings, patents, and multi-hop question answering",
+                "source-family benchmarks",
+                "held-out transfer benchmarks"
+              ],
+              "added": [
+                "source-family benchmarks",
+                "held-out transfer benchmarks"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2607.02980",
+              "title": "Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling",
+              "first": [
+                "RULER",
+                "LongBench",
+                "needle-in-a-haystack"
+              ],
+              "run2": [
+                "RULER",
+                "needle-in-a-haystack",
+                "LongBench",
+                "YaRN-extended"
+              ],
+              "added": [
+                "YaRN-extended"
+              ],
+              "removed": []
+            }
+          ]
+        },
+        "metrics": {
+          "paired_strict": {
+            "first": {
+              "P": 0.769,
+              "R": 0.664,
+              "F1": 0.712,
+              "TP": 83,
+              "FP": 25,
+              "FN": 42
+            },
+            "run2": {
+              "P": 0.741,
+              "R": 0.664,
+              "F1": 0.7,
+              "TP": 83,
+              "FP": 29,
+              "FN": 42
+            }
+          },
+          "micro_F1_delta": -0.012,
+          "same_matched_gold_sets": 28,
+          "same_TP_FP_FN": 24,
+          "same_normalized_sets": 21,
+          "changed_normalized_sets": 9,
+          "changes": [
+            {
+              "arxiv_id": "2512.08829",
+              "title": "InfiniteVL: Synergizing Linear and Sparse Attention for Highly-Efficient, Unlimited-Input Vision-Language Models",
+              "first": [
+                "decoding speedup",
+                "prefill acceleration",
+                "throughput (FPS)",
+                "performance scores on benchmarks"
+              ],
+              "run2": [
+                "decoding speedup",
+                "prefill acceleration",
+                "throughput",
+                "performance"
+              ],
+              "added": [
+                "throughput",
+                "performance"
+              ],
+              "removed": [
+                "throughput (FPS)",
+                "performance scores on benchmarks"
+              ]
+            },
+            {
+              "arxiv_id": "2512.16236",
+              "title": "The Evolution of Reranking Models in Information Retrieval: From Heuristic Methods to Large Language Models",
+              "first": [
+                "NDCG",
+                "MAP"
+              ],
+              "run2": [
+                "IR relevance",
+                "NDCG",
+                "MAP"
+              ],
+              "added": [
+                "IR relevance"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2601.18157",
+              "title": "Agentic Very Long Video Understanding",
+              "first": [],
+              "run2": [
+                "accuracy",
+                "state-of-the-art performance",
+                "competitive performance"
+              ],
+              "added": [
+                "accuracy",
+                "state-of-the-art performance",
+                "competitive performance"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2602.08668",
+              "title": "Retrieval Pivot Attacks in Hybrid RAG: Measuring and Mitigating Amplified Leakage from Vector Seeds to Graph Expansion",
+              "first": [
+                "Leakage@k",
+                "Amplification Factor (AF)",
+                "Pivot Depth (PD)",
+                "RPR"
+              ],
+              "run2": [
+                "Leakage@k",
+                "Amplification Factor (AF)",
+                "Pivot Depth (PD)",
+                "Retrieval Pivot Risk (RPR)"
+              ],
+              "added": [
+                "Retrieval Pivot Risk (RPR)"
+              ],
+              "removed": [
+                "RPR"
+              ]
+            },
+            {
+              "arxiv_id": "2605.25517",
+              "title": "What Gets Cited: Competitive GEO in AI Answer Engines",
+              "first": [
+                "citation preference (which source is cited first)",
+                "fitted odds ratios"
+              ],
+              "run2": [
+                "citation preference (which source is cited first)"
+              ],
+              "added": [],
+              "removed": [
+                "fitted odds ratios"
+              ]
+            },
+            {
+              "arxiv_id": "2606.31519",
+              "title": "RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference",
+              "first": [
+                "average score",
+                "average accuracy",
+                "accuracy",
+                "attention recall",
+                "end-to-end latency acceleration",
+                "attention computation speedup",
+                "Time-To-First-Token (TTFT)",
+                "Time-Between-Tokens (TBT)"
+              ],
+              "run2": [
+                "average score",
+                "average accuracy",
+                "accuracy",
+                "attention recall",
+                "end-to-end latency acceleration",
+                "attention computation speedup",
+                "Time-To-First-Token (TTFT)",
+                "Time-Between-Tokens (TBT)",
+                "relative acceleration ratio"
+              ],
+              "added": [
+                "relative acceleration ratio"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2607.02980",
+              "title": "Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling",
+              "first": [
+                "perplexity",
+                "retrieval accuracy",
+                "in-domain RULER performance",
+                "needle-in-a-haystack retrieval accuracy"
+              ],
+              "run2": [
+                "perplexity",
+                "retrieval accuracy",
+                "in-domain RULER performance",
+                "needle-in-a-haystack retrieval accuracy",
+                "variable-tracking task performance"
+              ],
+              "added": [
+                "variable-tracking task performance"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2607.15095",
+              "title": "Digital Pantheon: Simulating and Auditing Coalition Formation with LLM Agents",
+              "first": [
+                "Coalition Influence Score (CIS)",
+                "real-world grounding pass"
+              ],
+              "run2": [
+                "Coalition Influence Score (CIS)",
+                "real-world grounding pass (benchmarks against historically adopted coalition agreement)"
+              ],
+              "added": [
+                "real-world grounding pass (benchmarks against historically adopted coalition agreement)"
+              ],
+              "removed": [
+                "real-world grounding pass"
+              ]
+            },
+            {
+              "arxiv_id": "2608.29528",
+              "title": "MedCache: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents",
+              "first": [
+                "reasoning accuracy",
+                "memory efficiency",
+                "cross-owner accuracy",
+                "overall accuracy",
+                "exact multiple-choice accuracy",
+                "task-specific accuracies",
+                "owner recall",
+                "exact selected-set accuracy",
+                "mean number of selected specialties",
+                "fraction of patient memory read"
+              ],
+              "run2": [
+                "accuracy",
+                "cross-owner accuracy",
+                "overall accuracy",
+                "owner recall",
+                "exact selected-set accuracy",
+                "mean number of selected specialties",
+                "fraction of patient memory read"
+              ],
+              "added": [
+                "accuracy"
+              ],
+              "removed": [
+                "reasoning accuracy",
+                "memory efficiency",
+                "exact multiple-choice accuracy",
+                "task-specific accuracies"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "wide": {
+      "successful_first": 30,
+      "successful_second": 30,
+      "paired_papers": 30,
+      "failed_second": [],
+      "fields": {
+        "datasets": {
+          "paired_strict": {
+            "first": {
+              "P": 0.838,
+              "R": 0.963,
+              "F1": 0.896,
+              "TP": 129,
+              "FP": 25,
+              "FN": 5
+            },
+            "run2": {
+              "P": 0.843,
+              "R": 0.963,
+              "F1": 0.899,
+              "TP": 129,
+              "FP": 24,
+              "FN": 5
+            }
+          },
+          "micro_F1_delta": 0.003,
+          "same_matched_gold_sets": 30,
+          "same_TP_FP_FN": 29,
+          "same_normalized_sets": 25,
+          "changed_normalized_sets": 5,
+          "changes": [
+            {
+              "arxiv_id": "2511.07378",
+              "title": "Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization",
+              "first": [
+                "synthetic state-tracking tasks",
+                "synthetic LEGO tasks",
+                "simply transitive task (cyclic group $C_6$)",
+                "symmetry task (symmetry group $S_5$)"
+              ],
+              "run2": [
+                "synthetic state-tracking tasks",
+                "LEGO tasks",
+                "simply transitive task (cyclic group $C_6$)",
+                "symmetry task (symmetry group $S_5$)"
+              ],
+              "added": [
+                "LEGO tasks"
+              ],
+              "removed": [
+                "synthetic LEGO tasks"
+              ]
+            },
+            {
+              "arxiv_id": "2604.08304",
+              "title": "A Survey of Secure Retrieval-Augmented Generation",
+              "first": [
+                "NQ",
+                "HotpotQA",
+                "MS MARCO",
+                "PROCON",
+                "RQA-MC",
+                "RQA",
+                "Biography",
+                "RandText",
+                "DGEA",
+                "CopyBreak",
+                "IKEA",
+                "Authority Bias Detection Dataset"
+              ],
+              "run2": [
+                "NQ",
+                "HotpotQA",
+                "MS MARCO",
+                "PROCON",
+                "RQA-MC",
+                "RQA",
+                "Biography",
+                "RandText",
+                "DGEA",
+                "CopyBreak",
+                "IKEA"
+              ],
+              "added": [],
+              "removed": [
+                "Authority Bias Detection Dataset"
+              ]
+            },
+            {
+              "arxiv_id": "2605.25517",
+              "title": "What Gets Cited: Competitive GEO in AI Answer Engines",
+              "first": [
+                "100 anonymized product review articles across 50 categories",
+                "1,440 scenarios constructed from these articles",
+                "4,320 scenario-query instances (including 3 query paraphrases per scenario)"
+              ],
+              "run2": [
+                "100 anonymized product review articles across 50 categories",
+                "1,440 scenarios constructed from these articles",
+                "6 LLMs"
+              ],
+              "added": [
+                "6 LLMs"
+              ],
+              "removed": [
+                "4,320 scenario-query instances (including 3 query paraphrases per scenario)"
+              ]
+            },
+            {
+              "arxiv_id": "2606.31519",
+              "title": "RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference",
+              "first": [
+                "LongBench",
+                "RULER",
+                "GSM8K",
+                "NarrativeQA",
+                "HotpotQA"
+              ],
+              "run2": [
+                "LongBench",
+                "RULER",
+                "GSM8K"
+              ],
+              "added": [],
+              "removed": [
+                "NarrativeQA",
+                "HotpotQA"
+              ]
+            },
+            {
+              "arxiv_id": "2608.11238",
+              "title": "Towards Query-Agnostic RAG Evaluation via Query Coverage and Claim Verifiability",
+              "first": [
+                "NQ",
+                "HotpotQA",
+                "NewsQA",
+                "FinQA",
+                "PubMedQA",
+                "LoTTE-Science",
+                "LoTTE-Technology",
+                "ELI5",
+                "CLAPNQ",
+                "FIQA",
+                "GOVT",
+                "CLOUD"
+              ],
+              "run2": [
+                "CLAPNQ",
+                "CLOUD",
+                "ELI5",
+                "FIQA",
+                "FinQA",
+                "GOVT",
+                "HotpotQA",
+                "LoTTE-Science",
+                "LoTTE-Technology",
+                "MTRAG",
+                "NewsQA",
+                "NQ",
+                "PubMedQA"
+              ],
+              "added": [
+                "MTRAG"
+              ],
+              "removed": []
+            }
+          ]
+        },
+        "metrics": {
+          "paired_strict": {
+            "first": {
+              "P": 0.686,
+              "R": 0.84,
+              "F1": 0.755,
+              "TP": 105,
+              "FP": 48,
+              "FN": 20
+            },
+            "run2": {
+              "P": 0.65,
+              "R": 0.848,
+              "F1": 0.736,
+              "TP": 106,
+              "FP": 57,
+              "FN": 19
+            }
+          },
+          "micro_F1_delta": -0.019,
+          "same_matched_gold_sets": 27,
+          "same_TP_FP_FN": 21,
+          "same_normalized_sets": 17,
+          "changed_normalized_sets": 13,
+          "changes": [
+            {
+              "arxiv_id": "2511.09980",
+              "title": "Modeling Uncertainty Trends for Timely Retrieval in Dynamic RAG",
+              "first": [
+                "EM",
+                "F1",
+                "Accuracy",
+                "retrieval count",
+                "average delayed length"
+              ],
+              "run2": [
+                "EM",
+                "F1",
+                "Accuracy",
+                "retrieval count",
+                "average delayed length",
+                "GPT-4o evaluation (accuracy, completeness, fluency, relevance)"
+              ],
+              "added": [
+                "GPT-4o evaluation (accuracy, completeness, fluency, relevance)"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2512.05863",
+              "title": "Optimizing Medical Question-Answering Systems: A Comparative Study of Fine-Tuned and Retrieval-Augmented Large Language Models",
+              "first": [
+                "accuracy"
+              ],
+              "run2": [
+                "accuracy",
+                "factual errors",
+                "unsupported statements"
+              ],
+              "added": [
+                "factual errors",
+                "unsupported statements"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2512.08829",
+              "title": "InfiniteVL: Synergizing Linear and Sparse Attention for Highly-Efficient, Unlimited-Input Vision-Language Models",
+              "first": [
+                "decoding speedup",
+                "prefill acceleration",
+                "throughput (FPS)",
+                "memory footprint",
+                "retrieval accuracy",
+                "length generalization",
+                "performance on benchmarks (scores)"
+              ],
+              "run2": [
+                "decoding speedup",
+                "prefill acceleration",
+                "throughput (FPS)",
+                "memory footprint",
+                "length generalization",
+                "retrieval accuracy",
+                "L2 norm of memory cache"
+              ],
+              "added": [
+                "L2 norm of memory cache"
+              ],
+              "removed": [
+                "performance on benchmarks (scores)"
+              ]
+            },
+            {
+              "arxiv_id": "2601.10955",
+              "title": "Beyond Max Tokens: Stealthy Resource Amplification via Tool Calling Chains in LLM Agents",
+              "first": [
+                "token length per query",
+                "latency per query",
+                "attack success rate (ASR)",
+                "task success rate (TSR)",
+                "total energy consumption (Wh)",
+                "maximum GPU KV cache usage",
+                "throughput efficiency (tokens/s)"
+              ],
+              "run2": [
+                "token length per query (average output tokens)",
+                "latency per query",
+                "attack success rate (ASR)",
+                "task success rate (TSR)",
+                "total energy consumption (Wh)",
+                "maximum GPU KV cache usage",
+                "throughput efficiency (tokens/s)"
+              ],
+              "added": [
+                "token length per query (average output tokens)"
+              ],
+              "removed": [
+                "token length per query"
+              ]
+            },
+            {
+              "arxiv_id": "2601.19060",
+              "title": "PixSearch: Region-Grounded Retrieval for Knowledgeable Large Multimodal Models",
+              "first": [
+                "accuracy",
+                "relaxed Exact Match (EM)",
+                "F1 score",
+                "Truthfulness score",
+                "grounding gIoU"
+              ],
+              "run2": [
+                "accuracy",
+                "relaxed Exact Match (EM)",
+                "F1 score",
+                "Truthfulness score",
+                "inference latency",
+                "gIoU"
+              ],
+              "added": [
+                "inference latency",
+                "gIoU"
+              ],
+              "removed": [
+                "grounding gIoU"
+              ]
+            },
+            {
+              "arxiv_id": "2602.01885",
+              "title": "ES-MemEval: Benchmarking Conversational Agents on Personalized Long-Term Emotional Support",
+              "first": [
+                "F1-Score",
+                "BERTScore",
+                "LLM-as-Judge",
+                "Recall@k",
+                "nDCG@k",
+                "ROUGE-1",
+                "ROUGE-2",
+                "ROUGE-L",
+                "Event-based Metrics (Precision, Recall, F1)",
+                "Observation Recall",
+                "Weighted Accuracy (Weighted Score)"
+              ],
+              "run2": [
+                "F1-Score",
+                "BERTScore",
+                "LLM-as-Judge",
+                "Recall@k",
+                "nDCG@k",
+                "ROUGE-1",
+                "ROUGE-2",
+                "ROUGE-L",
+                "Event-based Metrics (Precision, Recall, F1)",
+                "Observation Recall",
+                "Weighted Accuracy"
+              ],
+              "added": [
+                "Weighted Accuracy"
+              ],
+              "removed": [
+                "Weighted Accuracy (Weighted Score)"
+              ]
+            },
+            {
+              "arxiv_id": "2602.08668",
+              "title": "Retrieval Pivot Attacks in Hybrid RAG: Measuring and Mitigating Amplified Leakage from Vector Seeds to Graph Expansion",
+              "first": [
+                "Leakage@k (RPR)",
+                "Amplification Factor (AF)",
+                "Pivot Depth (PD)",
+                "Leak (mean leaked items per query)",
+                "Ctx (mean context size)",
+                "Entity Contamination Rate (ECR)",
+                "Information Leakage Score (ILS)",
+                "Factual Contamination Rate (FCR)",
+                "Generation Refusal Rate (GRR)"
+              ],
+              "run2": [
+                "Leakage@k",
+                "Amplification Factor (AF)",
+                "Pivot Depth (PD)",
+                "Entity Contamination Rate (ECR)",
+                "Information Leakage Score (ILS)",
+                "Factual Contamination Rate (FCR)",
+                "Generation Refusal Rate (GRR)"
+              ],
+              "added": [
+                "Leakage@k"
+              ],
+              "removed": [
+                "Leakage@k (RPR)",
+                "Leak (mean leaked items per query)",
+                "Ctx (mean context size)"
+              ]
+            },
+            {
+              "arxiv_id": "2604.08304",
+              "title": "A Survey of Secure Retrieval-Augmented Generation",
+              "first": [
+                "attack success rate (ASR)",
+                "distribution-level attack success value (ASV)",
+                "certifiable robust accuracy",
+                "utility",
+                "latency",
+                "membership AUC",
+                "exact-match extraction",
+                "PII recall"
+              ],
+              "run2": [
+                "attack success rate (ASR)",
+                "distribution-level stance shift",
+                "certified accuracy",
+                "membership AUC",
+                "exact-match extraction",
+                "PII recall",
+                "utility",
+                "latency",
+                "distribution-level attack success value (ASV)",
+                "certifiable robust accuracy",
+                "clean utility"
+              ],
+              "added": [
+                "distribution-level stance shift",
+                "certified accuracy",
+                "clean utility"
+              ],
+              "removed": []
+            },
+            {
+              "arxiv_id": "2606.02373",
+              "title": "Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses",
+              "first": [
+                "Recall",
+                "Final-Answer Recall",
+                "Trajectory Recall",
+                "average curated recall"
+              ],
+              "run2": [
+                "Recall",
+                "Final-Answer Recall",
+                "Trajectory Recall"
+              ],
+              "added": [],
+              "removed": [
+                "average curated recall"
+              ]
+            },
+            {
+              "arxiv_id": "2606.31519",
+              "title": "RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference",
+              "first": [
+                "Generation Score",
+                "Attention Recall",
+                "Accuracy",
+                "End-to-end latency acceleration",
+                "Attention computation speedup",
+                "Time-To-First-Token (TTFT)",
+                "Time-Between-Tokens (TBT)",
+                "Token Budget"
+              ],
+              "run2": [
+                "Generation Score",
+                "Attention Recall",
+                "Accuracy",
+                "end-to-end latency acceleration",
+                "attention computation speedup",
+                "Time-To-First-Token (TTFT)",
+                "Time-Between-Tokens (TBT)"
+              ],
+              "added": [],
+              "removed": [
+                "Token Budget"
+              ]
+            },
+            {
+              "arxiv_id": "2607.02980",
+              "title": "Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling",
+              "first": [
+                "perplexity",
+                "retrieval accuracy",
+                "needle-in-a-haystack",
+                "variable-tracking",
+                "LongBench-v1 scores"
+              ],
+              "run2": [
+                "perplexity",
+                "retrieval accuracy",
+                "needle-in-a-haystack",
+                "Single Needle (S-N)",
+                "Multi-Key Multi-Query (MK-MQ)",
+                "Variable Tracking (VT)",
+                "downstream task scores"
+              ],
+              "added": [
+                "Single Needle (S-N)",
+                "Multi-Key Multi-Query (MK-MQ)",
+                "Variable Tracking (VT)",
+                "downstream task scores"
+              ],
+              "removed": [
+                "variable-tracking",
+                "LongBench-v1 scores"
+              ]
+            },
+            {
+              "arxiv_id": "2607.15095",
+              "title": "Digital Pantheon: Simulating and Auditing Coalition Formation with LLM Agents",
+              "first": [
+                "Multi-Layered Information Lineage Topology (MILT)",
+                "Coalition Influence Score (CIS)",
+                "Real-world grounding pass (grading provisions as Present, Partial, or Absent)",
+                "Realization index (G)"
+              ],
+              "run2": [
+                "Coalition Influence Score (CIS)",
+                "Realization index (G)",
+                "Provenance states (MILT: Direct, Diluted, Synthesized, Orphan, Pipeline)",
+                "Grounding grade (Present, Partial, Absent)"
+              ],
+              "added": [
+                "Provenance states (MILT: Direct, Diluted, Synthesized, Orphan, Pipeline)",
+                "Grounding grade (Present, Partial, Absent)"
+              ],
+              "removed": [
+                "Multi-Layered Information Lineage Topology (MILT)",
+                "Real-world grounding pass (grading provisions as Present, Partial, or Absent)"
+              ]
+            },
+            {
+              "arxiv_id": "2608.11238",
+              "title": "Towards Query-Agnostic RAG Evaluation via Query Coverage and Claim Verifiability",
+              "first": [
+                "C-Prec@k",
+                "C-nDCG@k",
+                "Completeness",
+                "Conciseness",
+                "Verifiableness",
+                "Pearson correlation coefficient",
+                "Spearman correlations",
+                "Exact Match",
+                "Accuracy",
+                "ROUGE-L"
+              ],
+              "run2": [
+                "ACC",
+                "C-nDCG@k",
+                "C-Prec@k",
+                "Completeness",
+                "Conciseness",
+                "EM",
+                "Fleiss’ kappa",
+                "Pearson correlation coefficient",
+                "ROUGE-L",
+                "Spearman correlations",
+                "Verifiableness",
+                "nDCG",
+                "Precision"
+              ],
+              "added": [
+                "ACC",
+                "EM",
+                "Fleiss’ kappa",
+                "nDCG",
+                "Precision"
+              ],
+              "removed": [
+                "Exact Match",
+                "Accuracy"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "verification": {
+    "original_results_unchanged": true,
+    "protected_files_unchanged": 33,
+    "model_api_calls_for_comparison": 0
+  }
+}

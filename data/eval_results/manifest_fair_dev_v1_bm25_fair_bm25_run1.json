@@ -1,0 +1,29 @@
+{
+ "label": "fair dev v1 bm25",
+ "created": "2026-12-07 18:39",
+ "note": "30 статей использовались для отладки правил разметки; это dev-набор, а не независимый тест",
+ "model": {
+  "name": "qwen3.6-35b-a3b-noreason",
+  "temperature": 0
+ },
+ "retrieval": {
+  "method": "BM25",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rrf_constant": null,
+  "within_paper": true
+ },
+ "files": {
+  "data\\gold\\gold.jsonl": "2ad672be5a1ac7c7b6edad62152bfc4af7d2c7c22eb3f1974443b553dd95ab45",
+  "docs\\annotation_guide.md": "97d65bae20dea34a31d7212f09bd179b1538edd859393673ac86779ef38e875b",
+  "scripts\\eval_extraction.py": "9ff7ea2ca281fd723367aa4c32b9f0a0608fe1e6b642cd59042c4eca0eb119d5",
+  "data\\processed\\chunks.jsonl": "72707d6d773e79beda2fb711a775ea0461dabbbbc28a712baa2494658225353e",
+  "requirements.txt": "6afd2b8f7d08bfa1a0c963d9726cfe0195619abbd1dcc896f2a34087e55c4084",
+  "backend\\app\\graph\\nodes\\extract.py": "8320acf866d33c10b4d9da23c6490ea84b075e4d780a2c652354cea0d931de76",
+  "backend\\app\\graph\\nodes\\verify_citations.py": "8c8c258d1c930690023083731585b49df0b59ff145d442718771ef2165ff40d4",
+  "backend\\app\\schemas.py": "fef217999ff31d85189b1c632199012868b90ca184ee21ef5b34f770c5d5723b",
+  "backend\\app\\utils\\llm.py": "ef977d016fadd8f2746de02067e79f8c9bcd3f1fa80e8d8779ee771ef4f4fcbb",
+  "data\\eval_results\\extraction_product_fair_bm25_run1.json": "0aab3ae2f2dfcf94e022e5214fc809c820c7bcf49ccedac527e45cf7313ddf0a",
+  "data\\eval_results\\extraction_wide_fair_bm25_run1.json": "d1f375fb973731ddaf204528e022d12e2d683857cfc1f2421fbe69b72da81c7c",
+  "data\\eval_results\\stats_fair_dev_v1_bm25_fair_bm25_run1.json": "a5196ab30eb1807291e8afcc1f7e2420b8b82379505af4bb0d9b4cd066038f91"
+ }
+}

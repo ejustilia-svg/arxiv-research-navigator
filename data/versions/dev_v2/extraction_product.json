@@ -1,0 +1,1090 @@
+{
+ "mode": "product",
+ "k": 5,
+ "n": 30,
+ "summary": {
+  "datasets_strict": {
+   "P": 0.887,
+   "R": 0.642,
+   "F1": 0.745,
+   "TP": 86,
+   "FP": 11,
+   "FN": 48
+  },
+  "datasets_lenient": {
+   "P": 0.887,
+   "R": 0.642,
+   "F1": 0.745,
+   "TP": 86,
+   "FP": 11,
+   "FN": 48
+  },
+  "metrics_strict": {
+   "P": 0.769,
+   "R": 0.664,
+   "F1": 0.712,
+   "TP": 83,
+   "FP": 25,
+   "FN": 42
+  },
+  "metrics_lenient": {
+   "P": 0.785,
+   "R": 0.672,
+   "F1": 0.724,
+   "TP": 84,
+   "FP": 23,
+   "FN": 41
+  },
+  "verified_fields": {
+   "datasets": "22/27",
+   "metrics": "21/28"
+  },
+  "errors": 0,
+  "failed_papers": [],
+  "gold_checked": 0,
+  "rescored_on_gold_sha256": "a5dfc6183bbc12a435f8b14deb74dd7f2bba4be14e8bce39c41cf3ca4648cad8"
+ },
+ "papers": [
+  {
+   "arxiv_id": "2511.06738",
+   "status": "draft",
+   "sec": 161.3,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S3.p6",
+    "S3.p7",
+    "S4.SS3.p1",
+    "S4.SS3.p1"
+   ],
+   "datasets_pred": [
+    "MedQA",
+    "MedMCQA",
+    "MMLU",
+    "MMLU-Pro",
+    "MedXpertQA"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "K-QA",
+    "MedBullets"
+   ],
+   "metrics_pred": [
+    "accuracy",
+    "precision",
+    "recall",
+    "F1"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Precision@k",
+    "Miss@k",
+    "Coverage@k",
+    "Factuality",
+    "Completeness"
+   ]
+  },
+  {
+   "arxiv_id": "2602.01885",
+   "status": "draft",
+   "sec": 10.2,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S2.SS1.p2",
+    "S4.SS4.SSS1.p1",
+    "S4.SS4.SSS3.p1",
+    "S6.SS1.p1"
+   ],
+   "datasets_pred": [
+    "ES-MemEval",
+    "EvoEmo"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "F1-Score",
+    "BERTScore",
+    "LLM-as-Judge",
+    "Recall@k",
+    "nDCG@k",
+    "recall",
+    "weighted accuracy scores",
+    "LLM rating metrics (5-point scale for long-term memory, personalization, and emotional support)"
+   ],
+   "metrics_FP": [
+    "LLM rating metrics (5-point scale for long-term memory, personalization, and emotional support)"
+   ],
+   "metrics_FN": [
+    "ROUGE-1",
+    "ROUGE-2",
+    "ROUGE-L",
+    "Observation Recall",
+    "Precision"
+   ]
+  },
+  {
+   "arxiv_id": "2608.25531",
+   "status": "draft",
+   "sec": 9.3,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S2.SS1.p1",
+    "S4.SS1.p1",
+    "S4.SS1.p3",
+    "S4.SS2.p1"
+   ],
+   "datasets_pred": [
+    "DetectiveQA",
+    "∞ Bench",
+    "LongBench v2",
+    "NoCha"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "final answer accuracy"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2604.08304",
+   "status": "draft",
+   "sec": 9.0,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS3.p4",
+    "S5.SS4.p3",
+    "S5.SS4.p4",
+    "S1.T1"
+   ],
+   "datasets_pred": [],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2605.25517",
+   "status": "draft",
+   "sec": 10.1,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p2",
+    "S2.p1",
+    "S2.p2",
+    "S2.SS2.p7"
+   ],
+   "datasets_pred": [],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "citation preference (which source is cited first)",
+    "fitted odds ratios"
+   ],
+   "metrics_FP": [
+    "citation preference (which source is cited first)"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2512.08829",
+   "status": "draft",
+   "sec": 8.5,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.SS3.SSS1.p1",
+    "S4.SS4.SSS3.p1",
+    "S7.p3",
+    "S4.T2"
+   ],
+   "datasets_pred": [
+    "Video-MME",
+    "LongVideoBench",
+    "StreamingBench",
+    "BLINK",
+    "HRBench4K",
+    "MMMU",
+    "MathVista-MINI"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "MME",
+    "MMStar",
+    "MMBench",
+    "SEED-Bench",
+    "ScienceQA",
+    "RealWorldQA",
+    "AI2D",
+    "TextVQA",
+    "OCRBench",
+    "ChartQA",
+    "DocVQA",
+    "V*Bench"
+   ],
+   "metrics_pred": [
+    "decoding speedup",
+    "prefill acceleration",
+    "throughput (FPS)",
+    "performance scores on benchmarks"
+   ],
+   "metrics_FP": [
+    "decoding speedup",
+    "prefill acceleration",
+    "throughput (FPS)",
+    "performance scores on benchmarks"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2605.14034",
+   "status": "draft",
+   "sec": 8.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p5",
+    "S4.SS4.p1",
+    "A2.SS2.SSS0.Px2.p2",
+    "A2.SS3.SSS0.Px5.p1"
+   ],
+   "datasets_pred": [
+    "DAILYDILEMMAS",
+    "Moral Integrity Corpus (MIC)",
+    "DailyDialogue",
+    "ESConv"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "ratio of expected behaviors",
+    "virtue preference scores"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "ROUGE-L",
+    "BLEU-2",
+    "Win/Tie/Lose rate"
+   ]
+  },
+  {
+   "arxiv_id": "2606.02373",
+   "status": "draft",
+   "sec": 8.3,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "A2.SS0.SSS0.Px1.p3",
+    "A5.p1",
+    "Ax1.p1",
+    "Ax1.p1"
+   ],
+   "datasets_pred": [
+    "eight retrieval benchmarks spanning web, finance, patents, and multi-hop QA",
+    "static Chroma-backed corpora and live web-backed retrieval settings",
+    "encyclopedic web search, finance filings, patents, and multi-hop question answering"
+   ],
+   "datasets_FP": [
+    "eight retrieval benchmarks spanning web, finance, patents, and multi-hop QA",
+    "static Chroma-backed corpora and live web-backed retrieval settings",
+    "encyclopedic web search, finance filings, patents, and multi-hop question answering"
+   ],
+   "datasets_FN": [
+    "BrowseComp+",
+    "Web",
+    "Patents",
+    "SEC",
+    "LongSealQA",
+    "Seal0QA",
+    "FRAMES",
+    "HotpotQA"
+   ],
+   "metrics_pred": [
+    "average curated recall",
+    "trajectory-level diagnostics",
+    "modular RAG answer accuracy"
+   ],
+   "metrics_FP": [
+    "trajectory-level diagnostics"
+   ],
+   "metrics_FN": [
+    "Trajectory Recall",
+    "Final-Answer Recall"
+   ]
+  },
+  {
+   "arxiv_id": "2607.02980",
+   "status": "draft",
+   "sec": 9.3,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p4",
+    "S5.SS1.SSS0.Px4.p1",
+    "S6.SS1.p1",
+    "S6.SS2.p1"
+   ],
+   "datasets_pred": [
+    "RULER",
+    "LongBench",
+    "needle-in-a-haystack"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "LAMBADA",
+    "HellaSwag",
+    "PIQA",
+    "WinoGrande",
+    "OpenBookQA",
+    "ARC-Challenge",
+    "ARC-Easy",
+    "MMLU",
+    "GPQA",
+    "BoolQ",
+    "RACE",
+    "CMATH",
+    "GSM8K",
+    "CRUXEval",
+    "HumanEval+",
+    "MBPP+"
+   ],
+   "metrics_pred": [
+    "perplexity",
+    "retrieval accuracy",
+    "in-domain RULER performance",
+    "needle-in-a-haystack retrieval accuracy"
+   ],
+   "metrics_FP": [
+    "in-domain RULER performance"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2601.18204",
+   "status": "draft",
+   "sec": 9.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS1.p1",
+    "S5.SS1.p3",
+    "A2.SS0.SSS0.Px1.p2",
+    "A4.T7"
+   ],
+   "datasets_pred": [
+    "LoCoMo"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "token-level F1",
+    "BLEU-1",
+    "exact match (EM)",
+    "METEOR",
+    "ROUGE-L",
+    "SBERT similarity"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "ROUGE-2"
+   ]
+  },
+  {
+   "arxiv_id": "2606.31519",
+   "status": "draft",
+   "sec": 9.1,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS2.p3",
+    "S5.SS2.p6",
+    "S5.SS3.p1",
+    "S5.T4"
+   ],
+   "datasets_pred": [
+    "LongBench",
+    "RULER",
+    "GSM8K"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "average score",
+    "average accuracy",
+    "accuracy",
+    "attention recall",
+    "end-to-end latency acceleration",
+    "attention computation speedup",
+    "Time-To-First-Token (TTFT)",
+    "Time-Between-Tokens (TBT)"
+   ],
+   "metrics_FP": [
+    "end-to-end latency acceleration",
+    "attention computation speedup",
+    "Time-To-First-Token (TTFT)",
+    "Time-Between-Tokens (TBT)"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2608.29528",
+   "status": "draft",
+   "sec": 12.6,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "Sx5.SSx5.p2",
+    "Sx8.SSx1.SSSx2.Px2.p2",
+    "Sx8.SSx2.SSSx2.Px1.p2",
+    "Sx8.SSx2.SSSx2.Px4.p1"
+   ],
+   "datasets_pred": [
+    "multi-visit, multi-specialty patient records (self-introduced benchmark)",
+    "eICU-CRD 2.0",
+    "EHRNoteQA",
+    "LongHealth"
+   ],
+   "datasets_FP": [
+    "multi-visit, multi-specialty patient records (self-introduced benchmark)"
+   ],
+   "datasets_FN": [
+    "LEMMA-Bench"
+   ],
+   "metrics_pred": [
+    "reasoning accuracy",
+    "memory efficiency",
+    "cross-owner accuracy",
+    "overall accuracy",
+    "exact multiple-choice accuracy",
+    "task-specific accuracies",
+    "owner recall",
+    "exact selected-set accuracy",
+    "mean number of selected specialties",
+    "fraction of patient memory read"
+   ],
+   "metrics_FP": [
+    "memory efficiency",
+    "mean number of selected specialties",
+    "fraction of patient memory read"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2601.19060",
+   "status": "draft",
+   "sec": 8.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p5",
+    "Sx1.p1",
+    "A1.p1",
+    "A1.T10"
+   ],
+   "datasets_pred": [
+    "CRAG-MM",
+    "HotpotQA",
+    "NQ",
+    "PopQA",
+    "MuSiQue"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "TextVQA",
+    "InfoSeek",
+    "OVEN",
+    "ADE20K",
+    "COCO-Stuff",
+    "RefCOCO"
+   ],
+   "metrics_pred": [
+    "accuracy",
+    "relaxed exact match (EM)",
+    "F1"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Truthfulness",
+    "gIoU",
+    "mIoU",
+    "Recall@k"
+   ]
+  },
+  {
+   "arxiv_id": "2512.11997",
+   "status": "draft",
+   "sec": 9.0,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.SS1.p1",
+    "S4.SS3.p1",
+    "S5.SS5.p1",
+    "S5.SS8.p5"
+   ],
+   "datasets_pred": [
+    "BGL",
+    "Thunderbird",
+    "Spirit",
+    "Liberty"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "precision",
+    "recall",
+    "F1-score"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Confidence score"
+   ]
+  },
+  {
+   "arxiv_id": "2512.05863",
+   "status": "draft",
+   "sec": 9.6,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p4",
+    "S4.p1",
+    "S4.SS1.p1",
+    "S5.p1"
+   ],
+   "datasets_pred": [
+    "PubMedQA",
+    "MedMCQA"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "accuracy"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Factual error rate"
+   ]
+  },
+  {
+   "arxiv_id": "2511.09980",
+   "status": "draft",
+   "sec": 12.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.SS1.p1",
+    "S5.SS2.p1",
+    "S4.T1",
+    "S5.T3"
+   ],
+   "datasets_pred": [
+    "2WikiMultihopQA",
+    "HotpotQA",
+    "StrategyQA",
+    "IIRC",
+    "BioASQ",
+    "PubMedQA"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "EM",
+    "F1",
+    "Accuracy",
+    "retrieval count"
+   ],
+   "metrics_FP": [
+    "retrieval count"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2601.18157",
+   "status": "draft",
+   "sec": 7.8,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p4",
+    "S4.p1",
+    "S4.SS3.p4",
+    "A4.SS3.p1"
+   ],
+   "datasets_pred": [
+    "EgoLifeQA",
+    "Video-MME (Long)"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Accuracy",
+    "Recall@W"
+   ]
+  },
+  {
+   "arxiv_id": "2606.18381",
+   "status": "draft",
+   "sec": 9.1,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.SS1.p3",
+    "S4.SS3.p1",
+    "A1.SS1.p1",
+    "A1.SS1.SSS0.Px6.p1"
+   ],
+   "datasets_pred": [
+    "SCI-DOCS",
+    "LegalBench-RAG",
+    "Dragonball",
+    "MS MARCO",
+    "HotpotQA",
+    "WebQuestions",
+    "CLaRa"
+   ],
+   "datasets_FP": [
+    "CLaRa"
+   ],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "Recall",
+    "Precision",
+    "Information Efficiency (IE)",
+    "F1",
+    "ROUGE-L",
+    "METEOR",
+    "BERTScore",
+    "Tok/Q",
+    "latency"
+   ],
+   "metrics_FP": [
+    "Tok/Q",
+    "latency"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2601.10955",
+   "status": "draft",
+   "sec": 8.8,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.SS1.p1",
+    "S4.SS1.p7",
+    "A3.SS5.p1",
+    "S4.T3"
+   ],
+   "datasets_pred": [
+    "ToolBench",
+    "BFCL"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "token length per query",
+    "latency per query",
+    "attack success rate (ASR)",
+    "task success rate (TSR)",
+    "total energy consumption (Wh)",
+    "maximum GPU KV cache usage",
+    "Throughput efficiency (tokens/s)"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2608.00036",
+   "status": "draft",
+   "sec": 8.0,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p2",
+    "S4.SS1.p2",
+    "S4.SS4.p1",
+    "A3.p1"
+   ],
+   "datasets_pred": [
+    "XL-DocBench"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "rule-based accuracy",
+    "token F1",
+    "ANLS"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2512.16236",
+   "status": "draft",
+   "sec": 8.3,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S3.p4",
+    "S3.p6",
+    "S5.SS1.p5",
+    "S6.p1"
+   ],
+   "datasets_pred": [],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "NDCG",
+    "MAP"
+   ],
+   "metrics_FP": [
+    "NDCG",
+    "MAP"
+   ],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2602.08668",
+   "status": "draft",
+   "sec": 11.0,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S6.SS7.p1",
+    "Sx2.p1",
+    "A10.SS3.p2",
+    "A4.T12"
+   ],
+   "datasets_pred": [
+    "synthetic multi-tenant enterprise corpus",
+    "Enron email corpus",
+    "SEC EDGAR 10-K filings"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "Leakage@k",
+    "Amplification Factor (AF)",
+    "Pivot Depth (PD)",
+    "RPR"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Severity-weighted leakage",
+    "Entity Contamination Rate",
+    "Information Leakage Score",
+    "Factual Contamination Rate",
+    "Generation Refusal Rate",
+    "ΔLeakage"
+   ]
+  },
+  {
+   "arxiv_id": "2512.25052",
+   "status": "draft",
+   "sec": 8.4,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S2.SS1.p1",
+    "S5.SS1.p1",
+    "S5.SS1.p2",
+    "S5.SS1.p4"
+   ],
+   "datasets_pred": [
+    "Natural Questions",
+    "drug"
+   ],
+   "datasets_FP": [
+    "drug"
+   ],
+   "datasets_FN": [
+    "Drug dataset"
+   ],
+   "metrics_pred": [
+    "Intersection-over-Union (IOU)"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2607.15095",
+   "status": "draft",
+   "sec": 8.7,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S2.SS1.p1",
+    "S2.SS1.p2",
+    "S2.SS2.p1",
+    "S3.SS3.p4"
+   ],
+   "datasets_pred": [
+    "2019 Flemish election"
+   ],
+   "datasets_FP": [
+    "2019 Flemish election"
+   ],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "Coalition Influence Score (CIS)",
+    "real-world grounding pass"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2606.10921",
+   "status": "draft",
+   "sec": 10.0,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S4.p1",
+    "S4.SS1.p1",
+    "S4.SS2.p3",
+    "S5.p1"
+   ],
+   "datasets_pred": [
+    "DetectiveQA",
+    "NarrativeQA",
+    "EN.MC",
+    "EN.QA"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "F1",
+    "EM",
+    "ACC"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2511.07587",
+   "status": "draft",
+   "sec": 8.8,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p10",
+    "S3.SS1.p1",
+    "S3.SS2.p1",
+    "S4.p1"
+   ],
+   "datasets_pred": [
+    "Episodic Memory Benchmark (EpBench)",
+    "EpBench-200",
+    "EpBench-2000"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [
+    "GDELT"
+   ],
+   "metrics_pred": [
+    "Precision",
+    "Recall",
+    "F1-score"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": []
+  },
+  {
+   "arxiv_id": "2601.21525",
+   "status": "draft",
+   "sec": 8.7,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS0.SSS0.Px2.p2",
+    "A2.SS0.SSS0.Px4.p1",
+    "A3.p5",
+    "A3.p7"
+   ],
+   "datasets_pred": [
+    "MIRACL Hard Negatives",
+    "Multilingual Long Document Retrieval (MLDR)",
+    "LongEmbed",
+    "Multi-EURLEX",
+    "BEIR-15",
+    "MTEBv2",
+    "MIRACL Retrieval",
+    "COIR",
+    "MSMarco Dev set",
+    "MTEB-v2 retrieval subset",
+    "MIRACL English Dev set",
+    "MLDR English Test set"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "Macro-F1",
+    "F1 score"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "NDCG@10",
+    "P@1",
+    "MRR@10"
+   ]
+  },
+  {
+   "arxiv_id": "2511.07378",
+   "status": "draft",
+   "sec": 10.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S1.p6",
+    "S1.SS2.p1",
+    "S3.SS1.p3",
+    "S7.SS0.SSS0.Px1.p1"
+   ],
+   "datasets_pred": [
+    "synthetic state-tracking tasks",
+    "synthetic LEGO tasks",
+    "tasks with simply transitive actions (cyclic group of order $C_{6}$)",
+    "tasks with symmetry actions (symmetry group on five elements $S_{5}$)"
+   ],
+   "datasets_FP": [
+    "synthetic state-tracking tasks",
+    "synthetic LEGO tasks",
+    "tasks with simply transitive actions (cyclic group of order $C_{6}$)",
+    "tasks with symmetry actions (symmetry group on five elements $S_{5}$)"
+   ],
+   "datasets_FN": [
+    "LEGO"
+   ],
+   "metrics_pred": [
+    "final-answer accuracy after autoregressively generating all intermediate answer steps without teacher forcing",
+    "probability that the model predicts the value of all answer steps correctly"
+   ],
+   "metrics_FP": [
+    "final-answer accuracy after autoregressively generating all intermediate answer steps without teacher forcing",
+    "probability that the model predicts the value of all answer steps correctly"
+   ],
+   "metrics_FN": [
+    "Accuracy"
+   ]
+  },
+  {
+   "arxiv_id": "2608.11238",
+   "status": "draft",
+   "sec": 9.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS2.p3",
+    "S6.p9",
+    "A4.p1",
+    "A7.p2"
+   ],
+   "datasets_pred": [
+    "NQ",
+    "HotpotQA",
+    "NewsQA",
+    "FinQA",
+    "PubMedQA",
+    "LoTTE-Science",
+    "LoTTE-Technology",
+    "ELI5",
+    "CLAPNQ",
+    "FIQA",
+    "GOVT",
+    "CLOUD"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "C-Prec@k",
+    "C-nDCG@k",
+    "Completeness",
+    "Conciseness",
+    "Verifiableness",
+    "Spearman correlations with human scores"
+   ],
+   "metrics_FP": [],
+   "metrics_FN": [
+    "Pearson correlation"
+   ]
+  },
+  {
+   "arxiv_id": "2604.07960",
+   "status": "draft",
+   "sec": 8.4,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S5.SS1.p1",
+    "S5.SS3.p2",
+    "A3.SS1.p2",
+    "A3.SS4.p1"
+   ],
+   "datasets_pred": [
+    "DeepCAD",
+    "Text2CAD"
+   ],
+   "datasets_FP": [],
+   "datasets_FN": [],
+   "metrics_pred": [
+    "Invalidity Ratio (IR)",
+    "Chamfer Distance (CD)",
+    "Minimum Matching Distance (MMD)",
+    "Intersection over Union (IoU)",
+    "Parameter Density",
+    "Coverage (COV)",
+    "F1 score"
+   ],
+   "metrics_FP": [
+    "F1 score"
+   ],
+   "metrics_FN": [
+    "Success Rate",
+    "JSD",
+    "IoU best",
+    "Novelty",
+    "Sketch F1",
+    "Extrusion F1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "label": "fair dev v1 dense",
+ "created": "2026-12-07 21:37",
+ "note": "30 статей использовались для отладки правил разметки; это dev-набор, а не независимый тест",
+ "model": {
+  "name": "qwen3.6-35b-a3b-noreason",
+  "temperature": 0
+ },
+ "retrieval": {
+  "method": "FAISS dense embeddings",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rrf_constant": null,
+  "within_paper": true
+ },
+ "files": {
+  "data\\gold\\gold.jsonl": "2ad672be5a1ac7c7b6edad62152bfc4af7d2c7c22eb3f1974443b553dd95ab45",
+  "docs\\annotation_guide.md": "97d65bae20dea34a31d7212f09bd179b1538edd859393673ac86779ef38e875b",
+  "scripts\\eval_extraction.py": "a8095633a9a6b35bf95506b6a674dded77b321fbc5d1566e723e6e17d83d52d2",
+  "data\\processed\\chunks.jsonl": "72707d6d773e79beda2fb711a775ea0461dabbbbc28a712baa2494658225353e",
+  "requirements.txt": "6afd2b8f7d08bfa1a0c963d9726cfe0195619abbd1dcc896f2a34087e55c4084",
+  "backend\\app\\graph\\nodes\\extract.py": "8320acf866d33c10b4d9da23c6490ea84b075e4d780a2c652354cea0d931de76",
+  "backend\\app\\graph\\nodes\\verify_citations.py": "8c8c258d1c930690023083731585b49df0b59ff145d442718771ef2165ff40d4",
+  "backend\\app\\schemas.py": "fef217999ff31d85189b1c632199012868b90ca184ee21ef5b34f770c5d5723b",
+  "backend\\app\\utils\\llm.py": "ef977d016fadd8f2746de02067e79f8c9bcd3f1fa80e8d8779ee771ef4f4fcbb",
+  "data\\eval_results\\extraction_product_fair_dense_run1.json": "54e4f61f4c6805e40b8565e7863e773256dd31a4f514db2181e178580afdaa26",
+  "data\\eval_results\\extraction_wide_fair_dense_run1.json": "809b73eab0af2e71d1556a1e73dfa9ad631c83da6d120f9b596d7cc4cbf7fd74",
+  "data\\eval_results\\stats_fair_dev_v1_dense_fair_dense_run1.json": "7eed6be37aaa6c2e2a86a5d8fc4d5f739cdf32a8b9be77c02f393e3dfc37dac7"
+ }
+}

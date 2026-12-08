@@ -1,0 +1,97 @@
+{
+ "mode": "product",
+ "k": 5,
+ "retrieval": "dense",
+ "n": 1,
+ "summary": {
+  "datasets_strict": {
+   "P": 0.5,
+   "R": 0.286,
+   "F1": 0.364,
+   "TP": 2,
+   "FP": 2,
+   "FN": 5
+  },
+  "datasets_lenient": {
+   "P": 0.5,
+   "R": 0.286,
+   "F1": 0.364,
+   "TP": 2,
+   "FP": 2,
+   "FN": 5
+  },
+  "metrics_strict": {
+   "P": 0.667,
+   "R": 0.444,
+   "F1": 0.533,
+   "TP": 4,
+   "FP": 2,
+   "FN": 5
+  },
+  "metrics_lenient": {
+   "P": 0.833,
+   "R": 0.556,
+   "F1": 0.667,
+   "TP": 5,
+   "FP": 1,
+   "FN": 4
+  },
+  "verified_fields": {
+   "datasets": "1/1",
+   "metrics": "1/1"
+  },
+  "errors": 0,
+  "failed_papers": [],
+  "gold_checked": 0
+ },
+ "papers": [
+  {
+   "arxiv_id": "2511.06738",
+   "status": "draft",
+   "sec": 3.9,
+   "error": "",
+   "flags": "",
+   "chunks": [
+    "abstract",
+    "S2.SS4.SSS2.Px1.p1",
+    "S2.SS5.p1",
+    "S3.p6",
+    "S4.SS3.p1"
+   ],
+   "datasets_pred": [
+    "MedMCQA",
+    "MedXpertQA",
+    "USMLE-style queries",
+    "five held-out QA datasets"
+   ],
+   "datasets_FP": [
+    "USMLE-style queries",
+    "five held-out QA datasets"
+   ],
+   "datasets_FN": [
+    "K-QA",
+    "MedBullets",
+    "MedQA",
+    "MMLU",
+    "MMLU-Pro"
+   ],
+   "metrics_pred": [
+    "factuality",
+    "completeness",
+    "relevance of retrieved passages",
+    "precision",
+    "recall",
+    "answer accuracy"
+   ],
+   "metrics_FP": [
+    "relevance of retrieved passages"
+   ],
+   "metrics_FN": [
+    "Precision@k",
+    "Miss@k",
+    "Coverage@k",
+    "F1"
+   ]
+  }
+ ]
+}

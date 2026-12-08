@@ -1,0 +1,78 @@
+{
+ "product_datasets": {
+  "micro_F1": 0.711,
+  "micro_CI95": [
+   0.602,
+   0.808
+  ],
+  "macro_F1_skip_empty": 0.687,
+  "macro_F1_empty_correct": 0.698,
+  "empty_papers": 1
+ },
+ "wide_datasets": {
+  "micro_F1": 0.873,
+  "micro_CI95": [
+   0.787,
+   0.934
+  ],
+  "macro_F1_skip_empty": 0.78,
+  "macro_F1_empty_correct": 0.78,
+  "empty_papers": 0
+ },
+ "subset_datasets": {
+  "papers_both_modes": 30,
+  "only_product": [],
+  "only_wide": []
+ },
+ "diff_wide_minus_product_datasets": {
+  "micro_F1": 0.162,
+  "CI95_paired": [
+   0.062,
+   0.253
+  ],
+  "papers": 30,
+  "recall_diff": 0.231,
+  "recall_CI95_paired": [
+   0.119,
+   0.34
+  ]
+ },
+ "product_metrics": {
+  "micro_F1": 0.629,
+  "micro_CI95": [
+   0.498,
+   0.751
+  ],
+  "macro_F1_skip_empty": 0.632,
+  "macro_F1_empty_correct": 0.632,
+  "empty_papers": 0
+ },
+ "wide_metrics": {
+  "micro_F1": 0.688,
+  "micro_CI95": [
+   0.586,
+   0.772
+  ],
+  "macro_F1_skip_empty": 0.633,
+  "macro_F1_empty_correct": 0.633,
+  "empty_papers": 0
+ },
+ "subset_metrics": {
+  "papers_both_modes": 30,
+  "only_product": [],
+  "only_wide": []
+ },
+ "diff_wide_minus_product_metrics": {
+  "micro_F1": 0.058,
+  "CI95_paired": [
+   -0.041,
+   0.154
+  ],
+  "papers": 30,
+  "recall_diff": 0.152,
+  "recall_CI95_paired": [
+   0.067,
+   0.235
+  ]
+ }
+}

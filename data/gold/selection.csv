@@ -1,0 +1,31 @@
+arxiv_id,title,html_url,license,annotator
+2606.31519,RaBitQCache: Rotated Binary Quantization for KVCache in Long Context LLM Inference,https://arxiv.org/html/2606.31519,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2512.16236,The Evolution of Reranking Models in Information Retrieval: From Heuristic Methods to Large Language Models,https://arxiv.org/html/2512.16236,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2511.06738,"Rethinking Retrieval-Augmented Generation for Medicine: A Large-Scale, Systematic Expert Evaluation and Practical Insights",https://arxiv.org/html/2511.06738,http://creativecommons.org/licenses/by/4.0/,Участник 3
+2608.29528,MedCache: Efficient and Temporally Valid Memory for Longitudinal Clinical Agents,https://arxiv.org/html/2608.29528,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2602.08668,Retrieval Pivot Attacks in Hybrid RAG: Measuring and Mitigating Amplified Leakage from Vector Seeds to Graph Expansion,https://arxiv.org/html/2602.08668,http://creativecommons.org/licenses/by-nc-sa/4.0/,Участник 2
+2602.01885,ES-MemEval: Benchmarking Conversational Agents on Personalized Long-Term Emotional Support,https://arxiv.org/html/2602.01885,http://creativecommons.org/licenses/by/4.0/,Участник 3
+2601.19060,PixSearch: Region-Grounded Retrieval for Knowledgeable Large Multimodal Models,https://arxiv.org/html/2601.19060,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2512.25052,AdaGReS:Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG,https://arxiv.org/html/2512.25052,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2608.25531,ClueWeaver: Reward-Guided Dual-Agent Evidence Reasoning for Compact LLMs on Literary Long Narratives,https://arxiv.org/html/2608.25531,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2512.11997,Log Anomaly Detection with Large Language Models via Knowledge-Enriched Fusion,https://arxiv.org/html/2512.11997,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2607.15095,Digital Pantheon: Simulating and Auditing Coalition Formation with LLM Agents,https://arxiv.org/html/2607.15095,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2605.25517,What Gets Cited: Competitive GEO in AI Answer Engines,https://arxiv.org/html/2605.25517,http://creativecommons.org/licenses/by/4.0/,Участник 3
+2512.05863,Optimizing Medical Question-Answering Systems: A Comparative Study of Fine-Tuned and Zero-Shot Large Language Models with RAG Framework,https://arxiv.org/html/2512.05863,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2606.10921,Trace Only What You Need: Structure-Aware On-Demand Hypergraph Memory for Long-Document Question Answering,https://arxiv.org/html/2606.10921,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2604.08304,A Survey of Secure Retrieval-Augmented Generation,https://arxiv.org/html/2604.08304,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2511.09980,Modeling Uncertainty Trends for Timely Retrieval in Dynamic RAG,https://arxiv.org/html/2511.09980,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2511.07587,Beyond Fact Retrieval: Episodic Memory for RAG with Generative Semantic Workspaces,https://arxiv.org/html/2511.07587,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2512.08829,"InfiniteVL: Synergizing Linear and Sparse Attention for Highly-Efficient, Unlimited-Input Vision-Language Models",https://arxiv.org/html/2512.08829,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2601.18157,Agentic Very Long Video Understanding,https://arxiv.org/html/2601.18157,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2601.21525,LMK > CLS: Landmark Pooling for Dense Embeddings,https://arxiv.org/html/2601.21525,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2605.14034,From Descriptive to Prescriptive: Uncover the Social Value Alignment of LLM-based Agents,https://arxiv.org/html/2605.14034,http://creativecommons.org/licenses/by-nc-sa/4.0/,Участник 3
+2606.18381,SproutRAG: Attention-Guided Tree Search with Progressive Embeddings for Long-Document RAG,https://arxiv.org/html/2606.18381,http://creativecommons.org/licenses/by/4.0/,Участник 1
+2511.07378,Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization,https://arxiv.org/html/2511.07378,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 2
+2606.02373,Harness-1: Reinforcement Learning for Search Agents with State-Externalizing Harnesses,https://arxiv.org/html/2606.02373,http://creativecommons.org/licenses/by/4.0/,Участник 3
+2601.10955,Beyond Max Tokens: Stealthy Resource Amplification via Tool Calling Chains in LLM Agents,https://arxiv.org/html/2601.10955,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2608.11238,Towards Query-Agnostic RAG Evaluation via Query Coverage and Claim Verifiability,https://arxiv.org/html/2608.11238,http://creativecommons.org/licenses/by/4.0/,Участник 2
+2607.02980,Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling,https://arxiv.org/html/2607.02980,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 3
+2608.00036,XL-DocBench: Benchmarking Evidence-Grounded Extra-Long Document Understanding,https://arxiv.org/html/2608.00036,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 1
+2604.07960,TOOLCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning,https://arxiv.org/html/2604.07960,http://arxiv.org/licenses/nonexclusive-distrib/1.0/,Участник 2
+2601.18204,MemWeaver: Weaving Hybrid Memories for Traceable Long-Horizon Agentic Reasoning,https://arxiv.org/html/2601.18204,http://creativecommons.org/licenses/by-nc-sa/4.0/,Участник 3
