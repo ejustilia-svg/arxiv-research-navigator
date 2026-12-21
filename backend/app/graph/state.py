@@ -18,3 +18,13 @@ class GraphState(TypedDict):
     table: list[dict[str, Any]]
     citations: list[dict[str, Any]]
     unverified_flags: list[str]
+    degraded: bool
+    error_code: str | None
+    deadline_monotonic: float | None
+
+
+def mark_degraded(state: GraphState, code: str, message: str) -> None:
+    state["degraded"] = True
+    if not state.get("error_code"):
+        state["error_code"] = code
+    state.setdefault("unverified_flags", []).append(f"{code}: {message}")

@@ -145,50 +145,51 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
             <div className="p-5 text-sm leading-relaxed text-muted"><BookOpen className="mb-4 h-6 w-6 text-forest-2" /><p>Выберите статью, ссылку в AI-ответе или ячейку сравнения, чтобы изучить источник и цитаты.</p></div>
           )}
         >
-        <main className="workspace-main" aria-label="Рабочая область">
-          <div className="mb-6 flex flex-wrap gap-1 border-b border-line pb-3" aria-label="Разделы исследования">
-            {TABS.map(({ id, label, icon: Icon }) => (
-              <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} aria-controls="workspace-content" className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition sm:px-4 ${tab === id ? "bg-forest text-white" : "text-muted hover:bg-sidebar hover:text-ink"}`}>
-                <Icon className="h-4 w-4" aria-hidden="true" />{label}
-              </button>
-            ))}
-          </div>
-          <div id="workspace-content" aria-busy={loading}>
-            {loading ? (
-              <div className="space-y-3" role="status" aria-label="Подбираем статьи">
-                <div className="h-8 w-2/3 animate-pulse rounded-lg bg-line/70" />
-                <div className="h-40 animate-pulse rounded-2xl bg-line/40" />
-                <div className="h-24 animate-pulse rounded-xl bg-line/30" />
-              </div>
-            ) : requestError ? (
-              <p className="rounded-xl border border-warn/30 bg-warn-bg/50 px-4 py-3 text-sm text-warn" role="alert">
-                Не удалось получить ответ от backend: {requestError}
-              </p>
-            ) : !result ? (
-              <p className="text-sm text-muted">Введите вопрос и запустите поиск.</p>
-            ) : tab === "answer" ? (
-              <div className="space-y-5">
-                {result.unverifiedFlags.length > 0 && (
-                  <p className="rounded-lg bg-warn-bg/50 px-3 py-2 text-sm text-warn" role="status">
-                    {result.unverifiedFlags.join(" ")}
-                  </p>
-                )}
-                <AnswerPanel answer={result.answer} citations={citations} papers={papers} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
-              </div>
-            ) : tab === "papers" ? (
-              <section className="mx-auto max-w-[1000px]">
-                <h1 className="text-2xl font-semibold">Статьи</h1>
-                <p className="mt-2 text-sm text-muted">Найдено статей: {papers.length}</p>
-                <div className="mt-5 space-y-3">
-                  {papers.map((paper) => <PaperCard key={paper.id} paper={paper} selected={selected?.id === paper.id} onOpen={openPaper} />)}
-                  {papers.length === 0 && <p className="rounded-xl border border-dashed border-line bg-card px-4 py-8 text-sm text-muted">По заданным условиям статьи не найдены. Проверьте вопрос, период и категории.</p>}
+          <main className="workspace-main" aria-label="Рабочая область">
+            <div className="mb-6 flex flex-wrap gap-1 border-b border-line pb-3" aria-label="Разделы исследования">
+              {TABS.map(({ id, label, icon: Icon }) => (
+                <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} aria-controls="workspace-content" className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition sm:px-4 ${tab === id ? "bg-forest text-white" : "text-muted hover:bg-sidebar hover:text-ink"}`}>
+                  <Icon className="h-4 w-4" aria-hidden="true" />{label}
+                </button>
+              ))}
+            </div>
+            <div id="workspace-content" aria-busy={loading}>
+              {loading ? (
+                <div className="space-y-3" role="status" aria-label="Подбираем статьи">
+                  <div className="h-8 w-2/3 animate-pulse rounded-lg bg-line/70" />
+                  <div className="h-40 animate-pulse rounded-2xl bg-line/40" />
+                  <div className="h-24 animate-pulse rounded-xl bg-line/30" />
                 </div>
-              </section>
-            ) : (
-              <ComparisonTable rows={result.compareRows} papers={papers} citations={citations} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
-            )}
-          </div>
-        </main>
+              ) : requestError ? (
+                <p className="rounded-xl border border-warn/30 bg-warn-bg/50 px-4 py-3 text-sm text-warn" role="alert">
+                  Не удалось получить ответ от backend: {requestError}
+                </p>
+              ) : !result ? (
+                <p className="text-sm text-muted">Введите вопрос и запустите поиск.</p>
+              ) : tab === "answer" ? (
+                <div className="space-y-5">
+                  {(result.degraded || result.unverifiedFlags.length > 0) && (
+                    <p className="rounded-lg bg-warn-bg/50 px-3 py-2 text-sm text-warn" role="status">
+                      {result.degraded && `Ограниченный режим${result.errorCode ? ` (${result.errorCode})` : ""}. `}
+                      {result.unverifiedFlags.join(" ")}
+                    </p>
+                  )}
+                  <AnswerPanel answer={result.answer} citations={citations} papers={papers} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+                </div>
+              ) : tab === "papers" ? (
+                <section className="mx-auto max-w-[1000px]">
+                  <h1 className="text-2xl font-semibold">Статьи</h1>
+                  <p className="mt-2 text-sm text-muted">Найдено статей: {papers.length}</p>
+                  <div className="mt-5 space-y-3">
+                    {papers.map((paper) => <PaperCard key={paper.id} paper={paper} selected={selected?.id === paper.id} onOpen={openPaper} />)}
+                    {papers.length === 0 && <p className="rounded-xl border border-dashed border-line bg-card px-4 py-8 text-sm text-muted">По заданным условиям статьи не найдены. Проверьте вопрос, период и категории.</p>}
+                  </div>
+                </section>
+              ) : (
+                <ComparisonTable rows={result.compareRows} papers={papers} citations={citations} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+              )}
+            </div>
+          </main>
 
         </ResizableWorkspace>
       </div>

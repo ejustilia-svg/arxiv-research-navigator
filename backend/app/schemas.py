@@ -57,13 +57,41 @@ class TableRow(BaseModel):
     )
 
 
+class QueryClaim(AnswerClaim):
+    verified: bool | None = None
+    citation_checks: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class QueryTableRow(TableRow):
+    arxiv_id: str = ""
+    title: str = ""
+    field_verification: dict[str, bool] = Field(default_factory=dict)
+    field_citation_indices: dict[str, list[int]] = Field(default_factory=dict)
+    verified: bool | None = None
+    unverified_fields: list[str] = Field(default_factory=list)
+    citations: list[dict[str, Any]] = Field(default_factory=list)
+
+
 class QueryResponse(BaseModel):
     answer: str
     mode: Literal["test", "production"] = "test"
     sources_searched: int = 0
     review: str = ""
     papers: list[dict[str, Any]] = Field(default_factory=list)
-    claims: list[dict[str, Any]] = Field(default_factory=list)
-    table: list[dict[str, Any]] = Field(default_factory=list)
+    claims: list[QueryClaim] = Field(default_factory=list)
+    table: list[QueryTableRow] = Field(default_factory=list)
     citations: list[dict[str, Any]] = Field(default_factory=list)
     unverified_flags: list[str] = Field(default_factory=list)
+    degraded: bool = False
+    error_code: str | None = None
+
+
+class ErrorDetail(BaseModel):
+    code: str
+    message: str
+    details: Any = None
+    retryable: bool = False
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorDetail

@@ -16,7 +16,7 @@ from app.services.search import BM25Search
 from app.services.qdrant_migration import iter_qdrant_point_batches
 from app.services.vector_index import build_faiss_index, load_faiss_index
 from app.services.sources.production import ProductionSource
-from app.services.sources.test import TestSource
+from app.services.sources.test import TestSource, _load_search
 
 
 class BM25SearchTests(unittest.TestCase):
@@ -119,7 +119,6 @@ class BM25SearchTests(unittest.TestCase):
             embed_model=embed_model,
             candidate_k=1,
         )
-
         _, results = search.search("rareword", top_k=2, max_papers=2)
 
         self.assertEqual(
@@ -195,7 +194,6 @@ class BM25SearchTests(unittest.TestCase):
         with (
             patch.object(search, "search", wraps=search.search) as search_call,
             patch("app.graph.nodes.retrieve.get_source", return_value=test_source),
-            patch("app.graph.nodes.collect.get_source", return_value=test_source),
             patch("app.graph.nodes.query_parse.llm_is_configured", return_value=False),
             patch("app.graph.nodes.answer.llm_is_configured", return_value=False),
             patch("app.graph.nodes.extract.llm_is_configured", return_value=False),
@@ -208,6 +206,44 @@ class BM25SearchTests(unittest.TestCase):
         self.assertEqual(result["table"], [])
         self.assertTrue(result["unverified_flags"])
         self.assertEqual(result["sources_searched"], 1)
+        self.assertTrue(
+            any("DENSE_UNAVAILABLE" in flag for flag in result["unverified_flags"])
+        )
+        self.assertTrue(result["degraded"])
+        self.assertEqual(result["retrieved_papers"][0]["arxiv_id"], "2501.00001")
+
+    def test_load_search_falls_back_to_bm25_when_dense_index_is_unavailable(self):
+        chunks = [
+            {
+                "arxiv_id": "2501.00001",
+                "chunk_id": "chunk-1",
+                "text": "rare benchmark evidence",
+            }
+        ]
+        papers = [{"arxiv_id": "2501.00001", "published": "2025-01-01"}]
+
+        for error in (FileNotFoundError("missing"), ValueError("mismatch")):
+            with (
+                self.subTest(error=type(error).__name__),
+                patch("app.services.sources.test.load_chunks", return_value=chunks),
+                patch("app.services.sources.test.load_papers", return_value=papers),
+                patch("app.services.sources.test.load_faiss_index", side_effect=error),
+                patch("app.services.sources.test.TextEmbedding") as embedding,
+            ):
+                index = _load_search(
+                    "papers-" + type(error).__name__,
+                    "chunks-" + type(error).__name__,
+                    "index-" + type(error).__name__,
+                    "manifest-" + type(error).__name__,
+                    "test-model",
+                    1,
+                )
+
+            self.assertFalse(index.dense_available)
+            self.assertIsNone(index.faiss_index)
+            self.assertIsNone(index.embed_model)
+            self.assertEqual(index.search("rare benchmark")[0], papers)
+            embedding.assert_not_called()
 
     def test_production_source_returns_stub_papers_and_chunks(self):
         source = ProductionSource(stub_count=10)
@@ -272,9 +308,27 @@ class BM25SearchTests(unittest.TestCase):
             "citations": [],
             "unverified_flags": [],
             "sources_searched": 10,
+            "retrieved_papers": [{"arxiv_id": "2501.00001", "title": "Found"}],
+            "claims": [
+                {
+                    "claim_text": "Verified claim",
+                    "evidence_quote": "Evidence",
+                    "citation_indices": [1],
+                    "verified": True,
+                }
+            ],
+            "table": [
+                {
+                    "arxiv_id": "2501.00001",
+                    "method": "BM25",
+                    "field_verification": {"method": True},
+                }
+            ],
+            "degraded": True,
+            "error_code": "LLM_UNAVAILABLE",
         }
 
-        with patch("app.main.graph.invoke", return_value=result):
+        with patch("app.main.graph.stream", return_value=iter([result])):
             response = TestClient(app).post(
                 "/query",
                 json={"question": "RAG", "mode": "production"},
@@ -283,6 +337,52 @@ class BM25SearchTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["mode"], "production")
         self.assertEqual(response.json()["sources_searched"], 10)
+        self.assertEqual(response.json()["papers"], result["retrieved_papers"])
+        self.assertTrue(response.json()["degraded"])
+        self.assertEqual(response.json()["error_code"], "LLM_UNAVAILABLE")
+        self.assertTrue(response.json()["claims"][0]["verified"])
+        self.assertTrue(response.json()["table"][0]["field_verification"]["method"])
+
+    def test_external_query_deadline_returns_last_available_state(self):
+        import time
+        from types import SimpleNamespace
+
+        papers = [{"arxiv_id": "2501.00001", "title": "Found"}]
+        citations = [{"index": 1, "arxiv_id": "2501.00001", "text": "Evidence"}]
+
+        def slow_graph(state, stream_mode):
+            self.assertEqual(stream_mode, "values")
+            yield {
+                **state,
+                "retrieved_papers": papers,
+                "retrieved_chunks": [{"arxiv_id": "2501.00001", "text": "Evidence"}],
+                "citations": citations,
+            }
+            time.sleep(0.05)
+
+        with (
+            patch(
+                "app.main.settings",
+                SimpleNamespace(query_deadline_seconds=0.005),
+            ),
+            patch("app.main.OUTER_DEADLINE_GRACE_SECONDS", 0.0),
+            patch("app.main.graph.stream", side_effect=slow_graph),
+        ):
+            response = TestClient(app).post("/query", json={"question": "RAG"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["papers"], papers)
+        self.assertEqual(response.json()["citations"], citations)
+        self.assertTrue(response.json()["degraded"])
+        self.assertEqual(response.json()["error_code"], "QUERY_TIMEOUT")
+
+    def test_invalid_query_uses_unified_error_response(self):
+        response = TestClient(app).post("/query", json={"question": ""})
+
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()["error"]["code"], "INVALID_REQUEST")
+        self.assertIn("message", response.json()["error"])
+        self.assertIn("retryable", response.json()["error"])
 
     def test_cors_preflight_allows_frontend_development_origins(self):
         client = TestClient(app)
@@ -424,6 +524,81 @@ class BM25SearchTests(unittest.TestCase):
 
         self.assertEqual(len(result["citations"]), 8)
         self.assertEqual(result["answer"], "Ответ")
+
+    def test_answer_deadline_skips_llm_and_preserves_citations(self):
+        from app.graph.nodes import answer
+
+        papers = [{"arxiv_id": "2501.00001", "title": "Found"}]
+        state = {
+            "user_query": "RAG",
+            "retrieved_papers": papers,
+            "retrieved_chunks": [
+                {"arxiv_id": "2501.00001", "text": "Evidence", "url": "u"}
+            ],
+            "deadline_monotonic": 1.0,
+            "unverified_flags": [],
+        }
+
+        with (
+            patch("app.graph.nodes.answer.time.monotonic", return_value=2.0),
+            patch("app.graph.nodes.answer.llm_is_configured", return_value=True),
+            patch("app.graph.nodes.answer.get_chat_model") as get_chat_model,
+        ):
+            result = answer.run(state)
+
+        get_chat_model.assert_not_called()
+        self.assertEqual(result["retrieved_papers"], papers)
+        self.assertEqual(len(result["citations"]), 1)
+        self.assertEqual(result["error_code"], "QUERY_TIMEOUT")
+
+    def test_query_parse_deadline_skips_llm(self):
+        from app.graph.nodes import query_parse
+
+        state = {
+            "user_query": "RAG question",
+            "search_query_en": "",
+            "deadline_monotonic": 1.0,
+            "unverified_flags": [],
+        }
+
+        with (
+            patch("app.graph.nodes.query_parse.time.monotonic", return_value=2.0),
+            patch("app.graph.nodes.query_parse.llm_is_configured", return_value=True),
+            patch("app.graph.nodes.query_parse.get_chat_model") as get_chat_model,
+        ):
+            result = query_parse.run(state)
+
+        get_chat_model.assert_not_called()
+        self.assertEqual(result["search_query_en"], state["user_query"])
+        self.assertEqual(result["error_code"], "QUERY_TIMEOUT")
+
+    def test_answer_llm_failure_preserves_papers_and_citations(self):
+        import httpx
+        from openai import APITimeoutError
+        from app.graph.nodes import answer
+
+        papers = [{"arxiv_id": "2501.00001", "title": "Found"}]
+        state = {
+            "user_query": "RAG",
+            "retrieved_papers": papers,
+            "retrieved_chunks": [
+                {"arxiv_id": "2501.00001", "text": "Evidence", "url": "u"}
+            ],
+            "unverified_flags": [],
+        }
+        timeout = APITimeoutError(request=httpx.Request("POST", "https://example.test"))
+
+        with (
+            patch("app.graph.nodes.answer.llm_is_configured", return_value=True),
+            patch("app.graph.nodes.answer.get_chat_model", side_effect=timeout),
+        ):
+            result = answer.run(state)
+
+        self.assertEqual(result["retrieved_papers"], papers)
+        self.assertEqual(len(result["citations"]), 1)
+        self.assertTrue(result["degraded"])
+        self.assertEqual(result["error_code"], "LLM_TIMEOUT")
+        self.assertTrue(result["answer"])
 
 
 if __name__ == "__main__":

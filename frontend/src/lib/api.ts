@@ -62,6 +62,14 @@ interface ApiResponse {
   citations?: ApiCitation[];
   table?: ApiTableRow[];
   unverified_flags?: string[];
+  degraded?: boolean;
+  error_code?: string | null;
+  error?: {
+    code: string;
+    message: string;
+    details?: unknown;
+    retryable: boolean;
+  };
 }
 
 export interface WorkspaceResult {
@@ -70,6 +78,8 @@ export interface WorkspaceResult {
   citations: Citation[];
   compareRows: CompareRow[];
   unverifiedFlags: string[];
+  degraded: boolean;
+  errorCode?: string;
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
@@ -176,7 +186,9 @@ export async function queryBackend(
 
   const payload = (await response.json()) as ApiResponse & { detail?: string };
   if (!response.ok) {
-    throw new Error(payload.detail ?? `Backend вернул HTTP ${response.status}`);
+    throw new Error(
+      payload.error?.message ?? payload.detail ?? `Backend вернул HTTP ${response.status}`,
+    );
   }
 
   const citations = (payload.citations ?? []).map(toCitation);
@@ -189,5 +201,7 @@ export async function queryBackend(
     citations,
     compareRows: (payload.table ?? []).map(toCompareRow),
     unverifiedFlags: payload.unverified_flags ?? [],
+    degraded: payload.degraded ?? false,
+    errorCode: payload.error_code ?? undefined,
   };
 }

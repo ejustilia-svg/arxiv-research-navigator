@@ -43,6 +43,7 @@ class BM25Search:
         )
         self.faiss_index = faiss_index
         self.embed_model = embed_model
+        self.dense_available = faiss_index is not None
         self.candidate_k = max(1, candidate_k)
         if faiss_index is not None:
             current_ids = [str(chunk.get("chunk_id") or "") for chunk in self.chunks]

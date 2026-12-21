@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from ...config import settings
 from ...services.sources.factory import get_source
-from ..state import GraphState
+from ..state import GraphState, mark_degraded
 
 
 def run(state: GraphState) -> GraphState:
@@ -17,4 +17,11 @@ def run(state: GraphState) -> GraphState:
     state["retrieved_papers"] = papers
     state["retrieved_chunks"] = chunks
     state["sources_searched"] = len(papers)
+    search_index = getattr(source, "search_index", None)
+    if search_index is not None and not search_index.dense_available:
+        mark_degraded(
+            state,
+            "DENSE_UNAVAILABLE",
+            "Dense-индекс недоступен; поиск выполнен по BM25.",
+        )
     return state

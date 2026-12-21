@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from dotenv import load_dotenv
@@ -18,6 +19,16 @@ def _bounded_int(name: str, default: int, minimum: int, maximum: int) -> int:
     return min(max(value, minimum), maximum)
 
 
+def _bounded_float(name: str, default: float, minimum: float, maximum: float) -> float:
+    try:
+        value = float(os.getenv(name, str(default)))
+        if not math.isfinite(value):
+            value = default
+    except (TypeError, ValueError):
+        value = default
+    return min(max(value, minimum), maximum)
+
+
 @dataclass(frozen=True)
 class Settings:
     data_dir: Path = Path(os.getenv("ARXIV_DATA_DIR") or PROJECT_ROOT / "data")
@@ -26,6 +37,17 @@ class Settings:
     neuraldeep_model: str = os.getenv("NEURALDEEP_MODEL", "")
     neuraldeep_max_completion_tokens: int = _bounded_int(
         "NEURALDEEP_MAX_COMPLETION_TOKENS", 16384, 1024, 32768
+    )
+    llm_timeout_seconds: float = _bounded_float("LLM_TIMEOUT_SECONDS", 60.0, 1.0, 600.0)
+    llm_connect_timeout_seconds: float = _bounded_float(
+        "LLM_CONNECT_TIMEOUT_SECONDS", 10.0, 1.0, 120.0
+    )
+    llm_max_retries: int = _bounded_int("LLM_MAX_RETRIES", 2, 0, 8)
+    llm_retry_backoff_seconds: float = _bounded_float(
+        "LLM_RETRY_BACKOFF_SECONDS", 0.5, 0.0, 30.0
+    )
+    query_deadline_seconds: float = _bounded_float(
+        "QUERY_DEADLINE_SECONDS", 120.0, 1.0, 900.0
     )
     embedding_model: str = os.getenv(
         "EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"

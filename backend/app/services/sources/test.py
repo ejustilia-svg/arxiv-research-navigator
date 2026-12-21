@@ -23,13 +23,18 @@ def _load_search(
     threads: int,
 ) -> BM25Search:
     chunks = load_chunks(chunks_path)
-    faiss_index = load_faiss_index(
-        chunks,
-        Path(index_path),
-        Path(manifest_path),
-        model_name,
-    )
-    embed_model = TextEmbedding(model_name=model_name, threads=threads)
+    try:
+        faiss_index = load_faiss_index(
+            chunks,
+            Path(index_path),
+            Path(manifest_path),
+            model_name,
+        )
+    except (FileNotFoundError, ValueError):
+        faiss_index = None
+        embed_model = None
+    else:
+        embed_model = TextEmbedding(model_name=model_name, threads=threads)
     return BM25Search(
         load_papers(papers_path),
         chunks,

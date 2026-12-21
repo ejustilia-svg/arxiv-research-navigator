@@ -1,10 +1,22 @@
+import logging
+import time
+from typing import cast
+
 from langchain_core.prompts import ChatPromptTemplate
-from openai import LengthFinishReasonError
+from openai import (
+    APIConnectionError,
+    APITimeoutError,
+    LengthFinishReasonError,
+    RateLimitError,
+)
+from pydantic import ValidationError
 
 from ...config import settings
 from ...schemas import AnswerOutput
 from ...utils.llm import get_chat_model, llm_is_configured
-from ..state import GraphState
+from ..state import GraphState, mark_degraded
+
+logger = logging.getLogger(__name__)
 
 _PROMPT = ChatPromptTemplate.from_messages(
     [
@@ -50,29 +62,71 @@ def run(state: GraphState) -> GraphState:
         )
         state["review"] = ""
         state["claims"] = []
+        mark_degraded(state, "LLM_UNAVAILABLE", "Ответ оставлен без генерации LLM.")
+        return state
+
+    deadline = state.get("deadline_monotonic")
+    if deadline is not None and time.monotonic() >= deadline:
+        state["answer"] = (
+            "Генерация ответа пропущена: общий дедлайн обработки запроса истёк. "
+            "Найденные статьи и цитаты сохранены."
+        )
+        state["review"] = ""
+        state["claims"] = []
+        mark_degraded(state, "QUERY_TIMEOUT", "Ответ не сгенерирован по дедлайну.")
+        state["error_code"] = "QUERY_TIMEOUT"
         return state
 
     context = "\n\n".join(
         f"[{index}] {str(chunk.get('text', ''))[:2500]}\nURL: {chunk.get('url', '')}"
         for index, chunk in enumerate(chunks, start=1)
     )
-    structured_llm = get_chat_model().with_structured_output(AnswerOutput)
     try:
-        response: AnswerOutput = (_PROMPT | structured_llm).invoke(
-            {
-                "question": state["user_query"],
-                "context": context,
-            }
+        logger.info("LLM attempt: answer generation")
+        structured_llm = get_chat_model().with_structured_output(AnswerOutput)
+        response = cast(
+            AnswerOutput,
+            (_PROMPT | structured_llm).invoke(
+                {
+                    "question": state["user_query"],
+                    "context": context,
+                }
+            ),
         )
-    except LengthFinishReasonError:
+    except (
+        LengthFinishReasonError,
+        APITimeoutError,
+        APIConnectionError,
+        RateLimitError,
+        ValidationError,
+        TimeoutError,
+    ) as error:
+        from ...utils.llm import llm_error_code
+
+        logger.exception("LLM answer generation failed")
+        code = llm_error_code(error)
         state["answer"] = (
-            "Не удалось сформировать полный ответ: модель исчерпала лимит вывода. "
-            "Уточните вопрос или сократите период поиска и повторите запрос."
+            "Не удалось сформировать связный ответ из-за временной ошибки LLM. "
+            "Найденные статьи и проверяемые цитаты сохранены. Повторите запрос позже."
         )
         state["review"] = ""
         state["claims"] = []
-        state.setdefault("unverified_flags", []).append(
-            "Ответ не сформирован из-за лимита вывода модели."
+        mark_degraded(
+            state, code, "Ответ не сформирован; найденные источники сохранены."
+        )
+        return state
+    except Exception:
+        logger.exception("Unexpected LLM answer generation failure")
+        state["answer"] = (
+            "Не удалось обработать ответ модели. Найденные статьи и проверяемые "
+            "цитаты сохранены; повторите запрос позже."
+        )
+        state["review"] = ""
+        state["claims"] = []
+        mark_degraded(
+            state,
+            "LLM_UNAVAILABLE",
+            "Ответ модели не обработан; найденные источники сохранены.",
         )
         return state
 
