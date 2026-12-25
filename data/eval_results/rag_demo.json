@@ -1,0 +1,809 @@
+{
+  "sha256": {
+    "chunks.jsonl": "70ba36623415e74c128b1ed2496eaab97ea7659d6fd5c2216b04e1483a850397",
+    "papers.parquet": "a04e6f1fe93cbe588e590160aef723e7a514a1b934a9f2d5b1f47764e3011999",
+    "gold.jsonl": "1ebd8f8588277a573efe8295a1d2fdc04ccec73dda601392b3bb5471c3c7f468",
+    "demo_queries_en.json": "60cd6db93aad4831e26ab78410c5f229f41d0d8b9762599d44ffb05368497979"
+  },
+  "papers": 33,
+  "chunks": 2948,
+  "gold_papers": 17,
+  "absent_queries": 39,
+  "absent_with_sources": 14,
+  "verifier": {
+    "original": 70,
+    "original_citation_verified": 70,
+    "original_exact": 70,
+    "original_near": 0,
+    "wrong_source": 70,
+    "wrong_source_citation_verified": 0,
+    "wrong_source_exact": 0,
+    "wrong_source_near": 0,
+    "changed_digit": 48,
+    "changed_digit_citation_verified": 47,
+    "changed_digit_exact": 0,
+    "changed_digit_near": 47
+  },
+  "ru": {
+    "k": 8,
+    "corpus_checked": true,
+    "missing": 0,
+    "counts": {
+      "queries": 51,
+      "claims": 0,
+      "with_claims": 0,
+      "links": 275,
+      "valid_links": 275,
+      "with_sources": 35,
+      "degraded": 51
+    },
+    "retrieval_n": 47,
+    "retrieval": {
+      "recall": 0.3404,
+      "hit": 0.3404,
+      "ndcg": 0.2091,
+      "quote_recall": 0.3404,
+      "paper_hit": 0.617,
+      "mrr": 0.1685
+    },
+    "gold_reference_share": null,
+    "citation_precision": null,
+    "claim_support": null,
+    "grounded_claim_share": null,
+    "table_cell_support": null,
+    "source_coverage": 0.6863,
+    "inline_claim_share": null,
+    "claim_coverage": 0.0,
+    "link_accuracy": 1.0,
+    "inline_accuracy": null,
+    "by_k": {
+      "1": {
+        "recall": 0.1064,
+        "hit": 0.1064,
+        "ndcg": 0.1064,
+        "quote_recall": 0.1064,
+        "paper_hit": 0.5745,
+        "mrr": 0.1064
+      },
+      "3": {
+        "recall": 0.1915,
+        "hit": 0.1915,
+        "ndcg": 0.1545,
+        "quote_recall": 0.1915,
+        "paper_hit": 0.617,
+        "mrr": 0.1418
+      },
+      "5": {
+        "recall": 0.2553,
+        "hit": 0.2553,
+        "ndcg": 0.1801,
+        "quote_recall": 0.2553,
+        "paper_hit": 0.617,
+        "mrr": 0.1557
+      }
+    }
+  },
+  "en": {
+    "k": 8,
+    "corpus_checked": true,
+    "missing": 0,
+    "counts": {
+      "queries": 51,
+      "claims": 0,
+      "with_claims": 0,
+      "links": 408,
+      "valid_links": 408,
+      "with_sources": 51,
+      "degraded": 51
+    },
+    "retrieval_n": 47,
+    "retrieval": {
+      "recall": 0.617,
+      "hit": 0.617,
+      "ndcg": 0.4432,
+      "quote_recall": 0.617,
+      "paper_hit": 0.9574,
+      "mrr": 0.3871
+    },
+    "gold_reference_share": null,
+    "citation_precision": null,
+    "claim_support": null,
+    "grounded_claim_share": null,
+    "table_cell_support": null,
+    "source_coverage": 1.0,
+    "inline_claim_share": null,
+    "claim_coverage": 0.0,
+    "link_accuracy": 1.0,
+    "inline_accuracy": null,
+    "by_k": {
+      "1": {
+        "recall": 0.266,
+        "hit": 0.2766,
+        "ndcg": 0.2766,
+        "quote_recall": 0.266,
+        "paper_hit": 0.7872,
+        "mrr": 0.2766
+      },
+      "3": {
+        "recall": 0.4894,
+        "hit": 0.4894,
+        "ndcg": 0.3941,
+        "quote_recall": 0.4894,
+        "paper_hit": 0.9362,
+        "mrr": 0.3617
+      },
+      "5": {
+        "recall": 0.5745,
+        "hit": 0.5745,
+        "ndcg": 0.4289,
+        "quote_recall": 0.5745,
+        "paper_hit": 0.9574,
+        "mrr": 0.3809
+      }
+    }
+  },
+  "recall_delta_ci95": [
+    0.1489,
+    0.3913
+  ],
+  "per_question": {
+    "2511.06738-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2511.06738-q2": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2602.01885-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2602.01885-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2605.25517-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 4,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2605.25517-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2606.02373-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 5,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.02373-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 6,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.02373-q3": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2608.29528-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2608.29528-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 5,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2608.29528-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2601.19060-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2601.19060-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 6,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2601.19060-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2512.05863-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2512.05863-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2512.05863-q3": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2511.09980-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 6,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2511.09980-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2511.09980-q3": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2601.18157-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2601.18157-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 4,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2601.18157-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.18381-q1": {
+      "ru": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 2,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.18381-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2606.18381-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 7,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2512.16236-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2512.16236-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2512.16236-q3": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2512.25052-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2512.25052-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2607.15095-q1": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2607.15095-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2607.15095-q3": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2606.10921-q1": {
+      "ru": {
+        "paper": 1,
+        "first": 8,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.10921-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2606.10921-q3": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2511.07587-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 8,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2511.07587-q2": {
+      "ru": {
+        "paper": 1,
+        "first": 5,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2511.07587-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2601.21525-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 5,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2601.21525-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2601.21525-q3": {
+      "ru": {
+        "paper": 1,
+        "first": 4,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 3,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    },
+    "2608.11238-q1": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2608.11238-q2": {
+      "ru": {
+        "paper": 0,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      }
+    },
+    "2608.11238-q3": {
+      "ru": {
+        "paper": 1,
+        "first": null,
+        "recall": 0.0,
+        "quote_recall": 0.0
+      },
+      "en": {
+        "paper": 1,
+        "first": 1,
+        "recall": 1.0,
+        "quote_recall": 1.0
+      }
+    }
+  }
+}

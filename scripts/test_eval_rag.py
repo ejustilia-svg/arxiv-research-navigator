@@ -1,22 +1,40 @@
 import unittest
-from unittest.mock import patch
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from eval_rag import collect, evaluate, lines, ranking, valid_link
 
 
 class RagTest(unittest.TestCase):
     def setUp(self):
-        self.gold = [{"arxiv_id": "2511.00001", "questions": [
-            {"id": "q1", "question": "Что?", "type": "extractive", "evidence": [{"anchor": "S1"}]},
-            {"id": "q2", "question": "Где?", "type": "unanswerable", "evidence": []},
-        ]}]
-        self.citation = dict(index=1, arxiv_id="2511.00001", chunk_id="2511.00001#S1~0",
-                             url="https://arxiv.org/html/2511.00001#S1", text="Some DATA here")
-        self.response = dict(papers=[{"arxiv_id": "2511.00001"}], citations=[self.citation],
-                             claims=[dict(evidence_quote="some  data", citation_indices=[1])],
-                             answer="Ответ [1]")
+        self.gold = [
+            {
+                "arxiv_id": "2511.00001",
+                "questions": [
+                    {
+                        "id": "q1",
+                        "question": "Что?",
+                        "type": "extractive",
+                        "evidence": [{"anchor": "S1"}],
+                    },
+                    {"id": "q2", "question": "Где?", "type": "unanswerable", "evidence": []},
+                ],
+            }
+        ]
+        self.citation = {
+            "index": 1,
+            "arxiv_id": "2511.00001",
+            "chunk_id": "2511.00001#S1~0",
+            "url": "https://arxiv.org/html/2511.00001#S1",
+            "text": "Some DATA here",
+        }
+        self.response = {
+            "papers": [{"arxiv_id": "2511.00001"}],
+            "citations": [self.citation],
+            "claims": [{"evidence_quote": "some  data", "citation_indices": [1]}],
+            "answer": "Ответ [1]",
+        }
 
     def report(self, qid="q1"):
         return evaluate(self.gold, [{"id": qid, "response": self.response}], 8)
@@ -36,7 +54,9 @@ class RagTest(unittest.TestCase):
         self.response["claims"][0].update(citation_indices=[1, 1, 9], verified=True)
         self.response["answer"] += " [9]"
         r = self.report()
-        self.assertEqual((r["citation_precision"], r["claim_support"], r["inline_accuracy"]), (.5, 0, .5))
+        self.assertEqual(
+            (r["citation_precision"], r["claim_support"], r["inline_accuracy"]), (0.5, 0, 0.5)
+        )
         for quote in ("", "invented"):
             self.response["claims"][0]["evidence_quote"] = quote
             self.assertEqual(self.report()["citation_precision"], 0)
@@ -60,6 +80,60 @@ class RagTest(unittest.TestCase):
     def test_duplicate_question(self):
         with self.assertRaises(ValueError):
             evaluate(self.gold, [{"id": "q1", "response": {}}] * 2, 8)
+
+    def test_tampered_text(self):
+        corpus = {self.citation["chunk_id"]: dict(self.citation, text="Different source")}
+        r = evaluate(self.gold, [{"id": "q1", "response": self.response}], 8, corpus)
+        self.assertEqual(r["citation_precision"], 1)
+        self.assertEqual(r["grounded_claim_share"], 0)
+        self.assertEqual(r["link_accuracy"], 0)
+        self.assertEqual(r["inline_accuracy"], 0)
+
+    def test_correct_link_wrong_evidence(self):
+        self.citation.update(chunk_id="2511.00001#S2", url="https://arxiv.org/html/2511.00001#S2")
+        r = self.report()
+        self.assertEqual(r["link_accuracy"], 1)
+        self.assertEqual(r["gold_reference_share"], 0)
+        self.assertEqual(r["retrieval"]["recall"], 0)
+
+    def test_duplicate_index(self):
+        self.response["citations"].append(self.citation.copy())
+        r = self.report()
+        self.assertEqual((r["claim_support"], r["link_accuracy"]), (0, 0))
+
+    def test_multiple_targets_and_truncation(self):
+        self.gold[0]["questions"][0]["evidence"] = [
+            {"anchor": "S1", "quote": "here"},
+            {"anchor": "S2", "quote": "missing"},
+        ]
+        self.citation["text"] = "x" * 2500 + " here"
+        r = self.report()["retrieval"]
+        self.assertEqual((r["recall"], r["hit"], r["quote_recall"]), (0.5, 1, 0))
+
+    def test_table_requires_all_values_in_right_paper(self):
+        self.response["table"] = [
+            {
+                "arxiv_id": "2511.00001",
+                "citation_indices": [1],
+                "datasets": ["DATA", "absent"],
+                "task": "some",
+            },
+            {"arxiv_id": "2511.00002", "citation_indices": [1], "task": "some"},
+        ]
+        self.assertEqual(self.report()["table_cell_support"], 0.3333)
+
+    def test_question_drift(self):
+        with self.assertRaises(ValueError):
+            evaluate(self.gold, [{"id": "q1", "question": "new", "response": self.response}], 8)
+
+    def test_historical_replay(self):
+        from eval_rag import ROOT, historical, lines
+
+        runs = historical(list(lines(ROOT / "data/gold/gold.jsonl")))
+        self.assertEqual(len(runs), 6)
+        for run in runs:
+            self.assertLessEqual(run["verified_cells"], run["nonempty_cells"])
+            self.assertTrue(0 <= run["recall"] <= 1)
 
     @patch("eval_rag.urlopen", side_effect=TimeoutError("timeout"))
     def test_timeout_and_replay(self, request):
