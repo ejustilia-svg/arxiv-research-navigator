@@ -1,0 +1,108 @@
+{
+  "k": 8,
+  "corpus_checked": true,
+  "missing": 0,
+  "counts": {
+    "queries": 51,
+    "claims": 41,
+    "with_claims": 38,
+    "links": 408,
+    "valid_links": 408,
+    "with_sources": 51,
+    "labeled_refs": 41,
+    "gold_refs": 22,
+    "refs": 41,
+    "matches": 41,
+    "supported": 41,
+    "grounded": 41,
+    "inline": 41,
+    "resolved": 41,
+    "linked_to_claim": 41
+  },
+  "retrieval_n": 47,
+  "retrieval": {
+    "recall": 0.617,
+    "hit": 0.617,
+    "ndcg": 0.4432,
+    "quote_recall": 0.617,
+    "paper_hit": 0.9574,
+    "mrr": 0.3871
+  },
+  "gold_reference_share": 0.5366,
+  "citation_precision": 1.0,
+  "claim_support": 1.0,
+  "grounded_claim_share": 1.0,
+  "table_cell_support": null,
+  "source_coverage": 1.0,
+  "inline_claim_share": 1.0,
+  "claim_coverage": 0.7451,
+  "link_accuracy": 1.0,
+  "inline_accuracy": 1.0,
+  "generation": "ChatGPT Work Mode, offline answers, BM25 English keywords",
+  "refs_to_target_paper": 39,
+  "answers_citing_other_papers": [
+    "2512.05863-q1",
+    "2512.25052-q1"
+  ],
+  "pilot_sha256": "7f3f386c86e10d9cf5040cf63c2ef90a811cffca20412207f5b2c057f9af2372",
+  "backend_verified": 41,
+  "answerable": {
+    "questions": 47,
+    "answered": 38,
+    "with_gold_ref": 20,
+    "review": {
+      "abstention": 9,
+      "correct": 31,
+      "partial": 4,
+      "incorrect": 3
+    }
+  },
+  "unanswerable": {
+    "questions": 4,
+    "answered": 0,
+    "with_gold_ref": 0,
+    "review": {
+      "correct_abstention": 4
+    }
+  },
+  "hit": {
+    "questions": 29,
+    "answered": 29,
+    "with_gold_ref": 20,
+    "review": {
+      "correct": 29
+    }
+  },
+  "miss": {
+    "questions": 18,
+    "answered": 9,
+    "with_gold_ref": 0,
+    "review": {
+      "abstention": 9,
+      "correct": 2,
+      "partial": 4,
+      "incorrect": 3
+    }
+  },
+  "nonmatching_quotes": [],
+  "answers_without_gold_ref": [
+    "2605.25517-q2",
+    "2606.02373-q1",
+    "2606.02373-q3",
+    "2608.29528-q1",
+    "2608.29528-q2",
+    "2601.19060-q1",
+    "2601.19060-q3",
+    "2512.05863-q1",
+    "2511.09980-q1",
+    "2511.09980-q3",
+    "2601.18157-q1",
+    "2606.18381-q1",
+    "2606.18381-q2",
+    "2512.25052-q1",
+    "2606.10921-q1",
+    "2606.10921-q3",
+    "2511.07587-q1",
+    "2608.11238-q1"
+  ]
+}

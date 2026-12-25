@@ -1,0 +1,162 @@
+{
+  "2511.06738-q1": {
+    "grade": "abstention"
+  },
+  "2511.06738-q2": {
+    "grade": "correct"
+  },
+  "2511.06738-q3": {
+    "grade": "correct_abstention"
+  },
+  "2602.01885-q1": {
+    "grade": "abstention"
+  },
+  "2602.01885-q2": {
+    "grade": "correct"
+  },
+  "2602.01885-q3": {
+    "grade": "correct_abstention"
+  },
+  "2605.25517-q1": {
+    "grade": "correct"
+  },
+  "2605.25517-q2": {
+    "grade": "correct"
+  },
+  "2605.25517-q3": {
+    "grade": "correct_abstention"
+  },
+  "2606.02373-q1": {
+    "grade": "correct"
+  },
+  "2606.02373-q2": {
+    "grade": "correct"
+  },
+  "2606.02373-q3": {
+    "grade": "correct"
+  },
+  "2608.29528-q1": {
+    "grade": "partial",
+    "reason": "Указана MIMIC-IV, пропущены версия 3.1 и обезличивание записей."
+  },
+  "2608.29528-q2": {
+    "grade": "correct"
+  },
+  "2608.29528-q3": {
+    "grade": "correct"
+  },
+  "2601.19060-q1": {
+    "grade": "correct"
+  },
+  "2601.19060-q2": {
+    "grade": "correct"
+  },
+  "2601.19060-q3": {
+    "grade": "correct"
+  },
+  "2512.05863-q1": {
+    "grade": "incorrect",
+    "reason": "Цитата относится к статье о Qwen3 и QLoRA. В исходной работе дообучали LLaMA 2 и Falcon с LoRA."
+  },
+  "2512.05863-q2": {
+    "grade": "correct"
+  },
+  "2512.05863-q3": {
+    "grade": "correct"
+  },
+  "2511.09980-q1": {
+    "grade": "correct"
+  },
+  "2511.09980-q2": {
+    "grade": "abstention"
+  },
+  "2511.09980-q3": {
+    "grade": "partial",
+    "reason": "Указана одна модель вместо перечня семейств и размеров."
+  },
+  "2601.18157-q1": {
+    "grade": "partial",
+    "reason": "Есть результат Video-MME, пропущен EgoLifeQA."
+  },
+  "2601.18157-q2": {
+    "grade": "correct"
+  },
+  "2601.18157-q3": {
+    "grade": "correct"
+  },
+  "2606.18381-q1": {
+    "grade": "correct"
+  },
+  "2606.18381-q2": {
+    "grade": "partial",
+    "reason": "Указан SLLM, пропущены размер модели и предел в два предложения."
+  },
+  "2606.18381-q3": {
+    "grade": "abstention"
+  },
+  "2512.16236-q1": {
+    "grade": "correct"
+  },
+  "2512.16236-q2": {
+    "grade": "correct"
+  },
+  "2512.16236-q3": {
+    "grade": "correct"
+  },
+  "2512.25052-q1": {
+    "grade": "incorrect",
+    "reason": "Параметры LightRAG взяты из другой статьи. Эталон указывает Conan-embedding-v1."
+  },
+  "2512.25052-q2": {
+    "grade": "abstention"
+  },
+  "2512.25052-q3": {
+    "grade": "correct_abstention"
+  },
+  "2607.15095-q1": {
+    "grade": "correct"
+  },
+  "2607.15095-q2": {
+    "grade": "abstention"
+  },
+  "2607.15095-q3": {
+    "grade": "abstention"
+  },
+  "2606.10921-q1": {
+    "grade": "correct"
+  },
+  "2606.10921-q2": {
+    "grade": "correct"
+  },
+  "2606.10921-q3": {
+    "grade": "correct"
+  },
+  "2511.07587-q1": {
+    "grade": "correct"
+  },
+  "2511.07587-q2": {
+    "grade": "correct"
+  },
+  "2511.07587-q3": {
+    "grade": "correct"
+  },
+  "2601.21525-q1": {
+    "grade": "correct"
+  },
+  "2601.21525-q2": {
+    "grade": "abstention"
+  },
+  "2601.21525-q3": {
+    "grade": "correct"
+  },
+  "2608.11238-q1": {
+    "grade": "incorrect",
+    "reason": "Вместо RAGEval назван G-Eval. Перечень метрик взят из сравнения задержек и корреляций."
+  },
+  "2608.11238-q2": {
+    "grade": "abstention"
+  },
+  "2608.11238-q3": {
+    "grade": "correct"
+  }
+}

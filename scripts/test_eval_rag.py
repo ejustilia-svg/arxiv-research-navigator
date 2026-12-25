@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -147,6 +148,49 @@ class RagTest(unittest.TestCase):
             self.assertIsNone(r["citation_precision"])
             self.assertEqual(r["claim_coverage"], 0)
             self.assertNotIn(b"2511.00001", request.call_args.args[0].data)
+
+
+class PilotTest(unittest.TestCase):
+    def setUp(self):
+        from eval_rag import ROOT
+
+        path = ROOT / "data/eval_results"
+        self.rows = list(lines(path / "rag_pilot.jsonl"))
+        self.review = json.loads((path / "rag_pilot_review.json").read_text(encoding="utf-8"))
+        self.summary = json.loads((path / "rag_pilot_summary.json").read_text(encoding="utf-8"))
+
+    def test_pilot_covers_queries_once(self):
+        from eval_rag import ROOT
+
+        query_ids = json.loads(
+            (ROOT / "data/gold/demo_queries_en.json").read_text(encoding="utf-8")
+        )
+        self.assertCountEqual([row["id"] for row in self.rows], query_ids.keys())
+        self.assertEqual(self.review.keys(), query_ids.keys())
+        for row in self.rows:
+            self.assertEqual(len(row["chunk_ids"]), self.summary["k"])
+
+    def test_pilot_review_denominators(self):
+        from collections import Counter
+
+        from eval_rag import ROOT
+
+        questions = {
+            q["id"]: q for p in lines(ROOT / "data/gold/gold.jsonl") for q in p["questions"]
+        }
+        grades = {"answerable": Counter(), "unanswerable": Counter()}
+        for row in self.rows:
+            qid = row["id"]
+            self.assertEqual(row["question"], questions[qid]["question"])
+            category = "unanswerable" if questions[qid]["type"] == "unanswerable" else "answerable"
+            grade = self.review[qid]["grade"]
+            self.assertEqual(
+                bool(row["output"]["claims"]), grade in {"correct", "partial", "incorrect"}
+            )
+            grades[category][grade] += 1
+        for category, values in grades.items():
+            self.assertEqual(values, self.summary[category]["review"])
+            self.assertEqual(sum(values.values()), self.summary[category]["questions"])
 
 
 if __name__ == "__main__":
