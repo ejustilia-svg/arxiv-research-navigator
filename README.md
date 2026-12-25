@@ -92,6 +92,13 @@ python scripts/build_chunk_index.py
 
 ## Проверки
 
+[Метрики поиска, цитат и ссылок](docs/rag_metrics.md). Для пересчёта по сохранённым прогонам достаточно Python и файлов репозитория.
+
+```bash
+python scripts/eval_rag.py --historical
+python scripts/test_eval_rag.py
+```
+
 ```powershell
 Push-Location backend
 python -m unittest discover -s tests -v
