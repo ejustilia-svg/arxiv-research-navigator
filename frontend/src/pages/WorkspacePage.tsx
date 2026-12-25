@@ -29,6 +29,7 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
   const [loading, setLoading] = useState(true);
   const [submittedFilters, setSubmittedFilters] = useState(filters);
   const [result, setResult] = useState<WorkspaceResult | null>(null);
+  const [progress, setProgress] = useState("");
   const [requestError, setRequestError] = useState("");
   const [selected, setSelected] = useState<Paper | null>(null);
   const [citationId, setCitationId] = useState<string | undefined>();
@@ -51,7 +52,8 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
     let cancelled = false;
     setLoading(true);
     setRequestError("");
-    void queryBackend(submittedFilters, controller.signal)
+    setProgress("");
+    void queryBackend(submittedFilters, controller.signal, setResult, setProgress)
       .then((response) => {
         if (cancelled) return;
         setResult(response);
@@ -155,11 +157,33 @@ export function WorkspacePage({ filters, onChange }: WorkspacePageProps) {
             </div>
             <div id="workspace-content" aria-busy={loading}>
               {loading ? (
-                <div className="space-y-3" role="status" aria-label="Подбираем статьи">
-                  <div className="h-8 w-2/3 animate-pulse rounded-lg bg-line/70" />
-                  <div className="h-40 animate-pulse rounded-2xl bg-line/40" />
-                  <div className="h-24 animate-pulse rounded-xl bg-line/30" />
-                </div>
+                result ? (
+                  <div className="space-y-4">
+                    <p className="text-sm text-muted" role="status" aria-live="polite">
+                      {progress || "Обрабатываем запрос"}
+                    </p>
+                    {tab === "answer" ? (
+                      <AnswerPanel answer={result.answer} citations={citations} papers={papers} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+                    ) : tab === "papers" ? (
+                      <section className="mx-auto max-w-[1000px]">
+                        <h1 className="text-2xl font-semibold">Статьи</h1>
+                        <p className="mt-2 text-sm text-muted">Найдено статей: {papers.length}</p>
+                        <div className="mt-5 space-y-3">
+                          {papers.map((paper) => <PaperCard key={paper.id} paper={paper} selected={selected?.id === paper.id} onOpen={openPaper} />)}
+                        </div>
+                      </section>
+                    ) : (
+                      <ComparisonTable rows={result.compareRows} papers={papers} citations={citations} onOpenPaper={openPaperById} onOpenCitation={openCitation} />
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-3" role="status" aria-label="Подбираем статьи">
+                    <p className="text-sm text-muted" aria-live="polite">{progress || "Подбираем статьи"}</p>
+                    <div className="h-8 w-2/3 animate-pulse rounded-lg bg-line/70" />
+                    <div className="h-40 animate-pulse rounded-2xl bg-line/40" />
+                    <div className="h-24 animate-pulse rounded-xl bg-line/30" />
+                  </div>
+                )
               ) : requestError ? (
                 <p className="rounded-xl border border-warn/30 bg-warn-bg/50 px-4 py-3 text-sm text-warn" role="alert">
                   Не удалось получить ответ от backend: {requestError}

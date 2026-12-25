@@ -47,7 +47,7 @@ class Settings:
         "LLM_RETRY_BACKOFF_SECONDS", 0.5, 0.0, 30.0
     )
     query_deadline_seconds: float = _bounded_float(
-        "QUERY_DEADLINE_SECONDS", 120.0, 1.0, 900.0
+        "QUERY_DEADLINE_SECONDS", 400.0, 1.0, 900.0
     )
     embedding_model: str = os.getenv(
         "EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2"

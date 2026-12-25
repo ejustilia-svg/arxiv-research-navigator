@@ -14,7 +14,7 @@ from pydantic import ValidationError
 from ...config import settings
 from ...schemas import AnswerOutput
 from ...utils.llm import get_chat_model, llm_is_configured
-from ..state import GraphState, mark_degraded
+from ..state import GraphState, mark_degraded, set_progress
 
 logger = logging.getLogger(__name__)
 
@@ -22,11 +22,11 @@ _PROMPT = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "Ты ассистент-исследователь. Отвечай и пиши обзор на русском, используя только найденные фрагменты. "
-            "Каждое фактическое утверждение ответа связывай с индексом фрагмента. "
-            "В answer указывай источники в формате [1], используя те же индексы, что в citation_indices claims. "
-            "Для каждого claim верни точную дословную цитату evidence_quote на языке оригинала; "
-            "она обязана полностью встречаться в указанном фрагменте. Не перефразируй цитату. "
+            "Ты ассистент-исследователь. Отвечай на вопрос пользователя и пиши обзор на русском, используя только найденные фрагменты."
+            "Каждое фактическое утверждение ответа связывай с индексом фрагмента."
+            "В answer указывай источники в формате [1], используя те же индексы, что в citation_indices claims."
+            "Для каждого claim верни точную дословную цитату evidence_quote на языке оригинала;"
+            "она обязана полностью встречаться в указанном фрагменте. Не перефразируй цитату."
             "Не делай выводов, которых нет в источниках.",
         ),
         ("human", "Вопрос: {question}\n\nФрагменты:\n{context}"),
@@ -35,6 +35,7 @@ _PROMPT = ChatPromptTemplate.from_messages(
 
 
 def run(state: GraphState) -> GraphState:
+    set_progress(state, "Формируем ответ")
     chunks = state.get("retrieved_chunks", [])[: settings.top_k_chunks]
     state["citations"] = [
         {

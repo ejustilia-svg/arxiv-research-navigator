@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import json
 import logging
 import threading
 import time
@@ -10,13 +11,13 @@ from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from openai import APITimeoutError
 from starlette.concurrency import run_in_threadpool
 
 from .config import settings
 from .graph.builder import build_graph
-from .graph.state import mark_degraded
+from .graph.state import mark_degraded, progress_callback
 from .schemas import ErrorResponse, QueryRequest, QueryResponse
 from .utils.llm import llm_is_configured
 
@@ -71,6 +72,39 @@ def _query_response(state: dict, mode: str) -> QueryResponse:
         degraded=state.get("degraded", False),
         error_code=state.get("error_code"),
     )
+
+
+def _initial_query_state(request: QueryRequest) -> dict:
+    return {
+        "user_query": request.question,
+        "mode": request.mode,
+        "period": (
+            request.period.model_dump(by_alias=True, mode="json")
+            if request.period
+            else None
+        ),
+        "categories": request.categories,
+        "search_query_en": "",
+        "retrieved_papers": [],
+        "retrieved_chunks": [],
+        "sources_searched": 0,
+        "answer": "",
+        "review": "",
+        "claims": [],
+        "table": [],
+        "citations": [],
+        "unverified_flags": [],
+        "progress": None,
+        "progress_detail": None,
+        "degraded": False,
+        "error_code": None,
+        "deadline_monotonic": time.monotonic() + settings.query_deadline_seconds,
+    }
+
+
+def _sse_event(event: str, payload: dict) -> str:
+    encoded = json.dumps(jsonable_encoder(payload), ensure_ascii=False)
+    return f"event: {event}\ndata: {encoded}\n\n"
 
 
 @app.get("/health")
@@ -150,29 +184,7 @@ async def internal_error_handler(_: Request, error: Exception) -> JSONResponse:
 
 @app.post("/query", response_model=QueryResponse)
 async def query(request: QueryRequest) -> QueryResponse:
-    initial_state = {
-        "user_query": request.question,
-        "mode": request.mode,
-        "period": (
-            request.period.model_dump(by_alias=True, mode="json")
-            if request.period
-            else None
-        ),
-        "categories": request.categories,
-        "search_query_en": "",
-        "retrieved_papers": [],
-        "retrieved_chunks": [],
-        "sources_searched": 0,
-        "answer": "",
-        "review": "",
-        "claims": [],
-        "table": [],
-        "citations": [],
-        "unverified_flags": [],
-        "degraded": False,
-        "error_code": None,
-        "deadline_monotonic": time.monotonic() + settings.query_deadline_seconds,
-    }
+    initial_state = _initial_query_state(request)
     latest_state = {"value": copy.deepcopy(initial_state)}
     state_lock = threading.Lock()
 
@@ -208,3 +220,124 @@ async def query(request: QueryRequest) -> QueryResponse:
         return _query_response(result, request.mode)
     result = task.result()
     return _query_response(result, request.mode)
+
+
+@app.post("/query/stream")
+async def query_stream(request: QueryRequest) -> StreamingResponse:
+    initial_state = _initial_query_state(request)
+    latest_state = {"value": copy.deepcopy(initial_state)}
+    state_lock = threading.Lock()
+    event_queue: asyncio.Queue[tuple[str, object]] = asyncio.Queue()
+    loop = asyncio.get_running_loop()
+
+    def publish(kind: str, value: object) -> None:
+        loop.call_soon_threadsafe(event_queue.put_nowait, (kind, value))
+
+    def invoke_graph_stream() -> dict:
+        last_progress = None
+        result = initial_state
+
+        def publish_state(state: dict) -> None:
+            nonlocal last_progress
+            state_copy = copy.deepcopy(state)
+            with state_lock:
+                latest_state["value"] = state_copy
+            progress = state.get("progress")
+            if progress != last_progress:
+                publish("state", state_copy)
+                last_progress = progress
+
+        callback_token = progress_callback.set(publish_state)
+        try:
+            for state in graph.stream(initial_state, stream_mode="values"):
+                result = state
+                publish_state(state)
+            publish("finished", None)
+            return result
+        except Exception as error:
+            publish("failed", error)
+        finally:
+            progress_callback.reset(callback_token)
+
+    task = asyncio.create_task(run_in_threadpool(invoke_graph_stream))
+    task.add_done_callback(
+        lambda completed: (completed.exception() if not completed.cancelled() else None)
+    )
+    outer_timeout = settings.query_deadline_seconds + OUTER_DEADLINE_GRACE_SECONDS
+
+    async def stream_events():
+        deadline = loop.time() + outer_timeout
+        while True:
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                item = None
+            else:
+                try:
+                    item = await asyncio.wait_for(event_queue.get(), timeout=remaining)
+                except asyncio.TimeoutError:
+                    item = None
+
+            if item is None:
+                with state_lock:
+                    result = copy.deepcopy(latest_state["value"])
+                result["progress"] = "Запрос остановлен по дедлайну"
+                if not result.get("answer"):
+                    result["answer"] = (
+                        "Обработка остановлена по дедлайну. Возвращены найденные к этому "
+                        "моменту статьи и цитаты."
+                    )
+                mark_degraded(
+                    result,
+                    "QUERY_TIMEOUT",
+                    "Граф не завершился до внешнего дедлайна; возвращён последний доступный результат.",
+                )
+                result["error_code"] = "QUERY_TIMEOUT"
+                yield _sse_event(
+                    "state",
+                    {
+                        "progress": result.get("progress"),
+                        "progress_detail": result.get("progress_detail"),
+                        "result": _query_response(result, request.mode).model_dump(),
+                    },
+                )
+                yield _sse_event(
+                    "done", _query_response(result, request.mode).model_dump()
+                )
+                return
+
+            kind, value = item
+            if kind == "state":
+                state = value
+                yield _sse_event(
+                    "state",
+                    {
+                        "progress": state.get("progress"),
+                        "progress_detail": state.get("progress_detail"),
+                        "result": _query_response(state, request.mode).model_dump(),
+                    },
+                )
+            elif kind == "finished":
+                result = await task
+                yield _sse_event(
+                    "done", _query_response(result, request.mode).model_dump()
+                )
+                return
+            else:
+                error = value
+                logger.error(
+                    "Query stream graph failed",
+                    exc_info=(type(error), error, error.__traceback__),
+                )
+                yield _sse_event(
+                    "error",
+                    {
+                        "error": {
+                            "code": "INTERNAL",
+                            "message": "Внутренняя ошибка обработки запроса.",
+                            "retryable": True,
+                        }
+                    },
+                )
+                return
+
+    return StreamingResponse(stream_events(), media_type="text/event-stream")

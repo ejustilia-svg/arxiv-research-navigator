@@ -343,6 +343,51 @@ class BM25SearchTests(unittest.TestCase):
         self.assertTrue(response.json()["claims"][0]["verified"])
         self.assertTrue(response.json()["table"][0]["field_verification"]["method"])
 
+    def test_query_stream_emits_state_and_final_response(self):
+        state = {
+            "answer": "Streaming answer",
+            "progress": "Ищем статьи",
+            "retrieved_papers": [{"arxiv_id": "2501.00001", "title": "Found"}],
+            "sources_searched": 1,
+        }
+
+        with patch("app.main.graph.stream", return_value=iter([state])):
+            response = TestClient(app).post("/query/stream", json={"question": "RAG"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("text/event-stream", response.headers["content-type"])
+        self.assertIn("event: state", response.text)
+        self.assertIn('"progress": "Ищем статьи"', response.text)
+        self.assertIn('"answer": "Streaming answer"', response.text)
+        self.assertIn("event: done", response.text)
+
+    def test_query_stream_returns_last_state_on_external_deadline(self):
+        import time
+        from types import SimpleNamespace
+
+        papers = [{"arxiv_id": "2501.00001", "title": "Found"}]
+
+        def slow_graph(state, stream_mode):
+            self.assertEqual(stream_mode, "values")
+            yield {**state, "retrieved_papers": papers, "progress": "Ищем статьи"}
+            time.sleep(0.05)
+
+        with (
+            patch(
+                "app.main.settings",
+                SimpleNamespace(query_deadline_seconds=0.005),
+            ),
+            patch("app.main.OUTER_DEADLINE_GRACE_SECONDS", 0.0),
+            patch("app.main.graph.stream", side_effect=slow_graph),
+        ):
+            response = TestClient(app).post("/query/stream", json={"question": "RAG"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('"papers": [{"arxiv_id": "2501.00001"', response.text)
+        self.assertIn('"degraded": true', response.text)
+        self.assertIn('"error_code": "QUERY_TIMEOUT"', response.text)
+        self.assertIn("event: done", response.text)
+
     def test_external_query_deadline_returns_last_available_state(self):
         import time
         from types import SimpleNamespace

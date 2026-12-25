@@ -69,9 +69,9 @@ class QueryTableRow(TableRow):
     field_citation_indices: dict[str, list[int]] = Field(default_factory=dict)
     verified: bool | None = None
     unverified_fields: list[str] = Field(default_factory=list)
+    display: dict[str, Any] = Field(default_factory=dict)
     citations: list[dict[str, Any]] = Field(default_factory=list)
-
-
+    
 class QueryResponse(BaseModel):
     answer: str
     mode: Literal["test", "production"] = "test"

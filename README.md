@@ -37,7 +37,7 @@ Copy-Item .env.example .env
 3. Запустите backend и frontend в отдельных терминалах:
 
 ```powershell
-uvicorn backend.app.main:app --reload
+python -m uvicorn backend.app.main:app --reload
 ```
 
 ```powershell

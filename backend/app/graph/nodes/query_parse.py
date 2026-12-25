@@ -6,7 +6,7 @@ import time
 from langchain_core.prompts import ChatPromptTemplate
 
 from ...utils.llm import get_chat_model, llm_is_configured
-from ..state import GraphState, mark_degraded
+from ..state import GraphState, mark_degraded, set_progress
 
 logger = logging.getLogger(__name__)
 
@@ -23,6 +23,7 @@ _PROMPT = ChatPromptTemplate.from_messages(
 
 
 def run(state: GraphState) -> GraphState:
+    set_progress(state, "Переводим запрос")
     if not llm_is_configured():
         state["search_query_en"] = state["user_query"]
         mark_degraded(state, "LLM_UNAVAILABLE", "Перевод запроса отключён.")

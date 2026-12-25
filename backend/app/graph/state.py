@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Any, Literal, TypedDict
+from contextvars import ContextVar
+from typing import Any, Callable, Literal, TypedDict
 
 
 class GraphState(TypedDict):
@@ -18,9 +19,28 @@ class GraphState(TypedDict):
     table: list[dict[str, Any]]
     citations: list[dict[str, Any]]
     unverified_flags: list[str]
+    progress: str | None
+    progress_detail: dict[str, Any] | None
     degraded: bool
     error_code: str | None
     deadline_monotonic: float | None
+
+
+progress_callback: ContextVar[Callable[[GraphState], None] | None] = ContextVar(
+    "graph_progress_callback", default=None
+)
+
+
+def set_progress(
+    state: GraphState,
+    message: str,
+    detail: dict[str, Any] | None = None,
+) -> None:
+    state["progress"] = message
+    state["progress_detail"] = detail
+    callback = progress_callback.get()
+    if callback is not None:
+        callback(state)
 
 
 def mark_degraded(state: GraphState, code: str, message: str) -> None:

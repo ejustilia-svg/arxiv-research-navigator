@@ -14,7 +14,7 @@ from pydantic import ValidationError
 
 from ...schemas import TableRow
 from ...utils.llm import get_chat_model, llm_error_code, llm_is_configured
-from ..state import GraphState, mark_degraded
+from ..state import GraphState, mark_degraded, set_progress
 
 MAX_EXTRACTION_CALLS = 5
 logger = logging.getLogger(__name__)
@@ -23,20 +23,30 @@ _PROMPT = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "Извлеки из фрагментов этой статьи все пять полей сравнительной таблицы: "
-            "task (задача), method (метод), datasets (датасеты), metrics (метрики) и "
-            "result (основной численный или качественный итог). "
-            "Используй только данные, дословно подтвержденные фрагментами. "
-            "В citation_indices укажи 1-based индексы всех фрагментов с подтверждением. "
-            "Не выдумывай значения или индексы. Если поле неизвестно, используй пустую строку для task/result и пустой список для datasets/metrics."
-            "Ячейки таблицы заполняй на русском языке. Переводи оригинал правильно, не выдумывай новую информацию.",
+            "You extract a comparison-table row for one scientific paper from its fragments. "
+            "Fill the five fields:\n"
+            "- task: the research task or problem the paper addresses "
+            "(e.g., QA, RAG, token classification).\n"
+            "- method: the unique method or approach the authors use for this task — "
+            "what exactly do they build or experiment with?\n"
+            "- datasets: datasets and benchmarks the experiments are run on.\n"
+            "- metrics: metrics used to evaluate the results.\n"
+            "- result: the main numeric or qualitative outcome — did the method succeed?\n\n"
+            "LANGUAGE RULE (critical): all values MUST be in the language of the fragments (English). "
+            "Copy values verbatim from the fragments where possible; for task and method, "
+            "minimally rephrase in English rather than paraphrasing loosely. "
+            "Do NOT translate anything into Russian or any other language.\n\n"
+            "EVIDENCE RULE: use only data explicitly supported by the fragments. "
+            "In citation_indices list the 1-based indices of every fragment that supports the values. "
+            "Never invent values or indices. If a field is unknown, use an empty string for "
+            "task/result and an empty list for datasets/metrics."
         ),
-        ("human", "Вопрос: {question}\n\nФрагменты:\n{context}"),
+        ("human", "Research question: {question}\n\nFragments:\n{context}"),
     ]
 )
 
-
 def run(state: GraphState) -> GraphState:
+    set_progress(state, "Извлекаем таблицу")
     chunks = state.get("retrieved_chunks", [])
     if not chunks or not llm_is_configured():
         state["table"] = []
@@ -66,7 +76,14 @@ def run(state: GraphState) -> GraphState:
         )
 
     rows = []
-    for paper in state.get("retrieved_papers", [])[:MAX_EXTRACTION_CALLS]:
+    papers = state.get("retrieved_papers", [])[:MAX_EXTRACTION_CALLS]
+    total = len(papers)
+    for paper_index, paper in enumerate(papers, start=1):
+        set_progress(
+            state,
+            f"Извлекаем таблицу (статья {paper_index} из {total})",
+            {"article": paper_index, "total": total},
+        )
         deadline = state.get("deadline_monotonic")
         if deadline is not None and time.monotonic() >= deadline:
             mark_degraded(
